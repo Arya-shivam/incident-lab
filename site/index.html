@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice debugging with focused labs and simulated on-call incidents. Run real code locally, follow the evidence, and verify your fix in a fresh environment.">
+  <meta name="theme-color" content="#0e1415">
+  <title>Incident Lab — Debugging practice for technical interviews</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./landing.mjs"></script>
+  <script type="module" src="./hero-shader.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar frame" id="top">
+    <a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">Incident Lab</a>
+    <nav aria-label="Main navigation">
+      <a href="#incident">Walkthrough</a>
+      <a href="#workbench">Labs</a>
+      <a href="#setup">Install</a>
+      <a href="https://github.com/Arya-shivam/incident-lab">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-shader" aria-hidden="true"></canvas>
+      <div class="frame hero-layout">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>AI coding is great.</span> <span>Until the onsite interview.</span></h1>
+        <p>Practice real bugs in deliberately broken repos. Reproduce the failure, figure out where the system disagrees, and prove your fix.</p>
+        <div class="hero-actions">
+          <a href="#backend-bug" class="action">Explore a backend bug <span aria-hidden="true">↘</span></a>
+          <a href="#setup" class="text-link">Install Incident Lab</a>
+        </div>
+      </div>
+      <figure class="price-story" aria-labelledby="price-title">
+        <figcaption id="price-title">You changed the price.<br>Shoppers still see the old one.</figcaption>
+        <dl class="price-pair">
+          <div class="price-slip">
+            <dt>Saved by the editor</dt>
+            <dd class="price-amount price-new">$21.50</dd>
+            <dd class="price-context">Previously <del>$19.99</del></dd>
+          </div>
+          <div class="price-slip price-slip-stale">
+            <dt>Shown to shoppers</dt>
+            <dd class="price-amount">$19.99</dd>
+            <dd class="price-context">On the next request</dd>
+          </div>
+        </dl>
+        <p class="price-note">Same product. Two answers.</p>
+      </figure>
+      </div>
+    </section>
+
+    <section id="backend-bug" class="backend-bug" aria-labelledby="bug-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="bug-title" data-reveal>A price that won’t change.</h2>
+          <p data-reveal>The API accepts the new price. Your next read still returns the old one. Explore the case here, then install Incident Lab to reproduce and fix it in a real repo.</p>
+        </div>
+        <div class="workflow">
+          <p data-reveal><strong>Reproduce.</strong> Read the price, update it, then run the same read again.</p>
+          <p data-reveal><strong>Investigate.</strong> Follow the response through the code. Find where it diverges from the saved value.</p>
+          <p data-reveal><strong>Prove the fix.</strong> The next read must show the new price. Repeat reads still need to hit the cache.</p>
+        </div>
+        <div class="hero-actions" data-reveal>
+          <a class="action" href="#setup">Install to solve this bug <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-file" id="incident" aria-labelledby="case-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="case-title" data-reveal>Follow a 3 AM incident.</h2>
+          <p data-reveal>For a bigger challenge, follow a failure across the stack. This recorded run starts with timeouts after a traffic burst.</p>
+        </div>
+        <nav class="system-layers" aria-label="Inspect production system layers">
+          <a href="#trace-browser" data-trace>Browser</a>
+          <a href="#trace-api" data-trace>Node.js API</a>
+          <a href="#trace-db" data-trace>PostgreSQL</a>
+        </nav>
+
+      <section class="console" aria-labelledby="incident-title" data-tabs>
+        <header class="console-top">
+          <p id="incident-title">The release incident</p>
+          <span class="console-mode">Recorded walkthrough</span>
+        </header>
+        <div class="tablist" hidden aria-label="Incident investigation steps">
+          <button type="button" id="step-alert" aria-controls="view-alert" data-stage="alert">Alert</button>
+          <button type="button" id="step-replay" aria-controls="view-replay" data-stage="replay">Replay</button>
+          <button type="button" id="step-trace" aria-controls="view-trace" data-stage="trace">Trace</button>
+          <button type="button" id="step-verify" aria-controls="view-verify" data-stage="verify">Verify</button>
+        </div>
+        <div class="case-progress" aria-hidden="true"></div>
+        <div class="console-bed">
+          <article class="case-view" id="view-alert">
+            <div class="case-copy">
+              <h3>Requests are timing out.</h3>
+              <p>A SEV-2 alert follows the release. Some users submit again because they never see a confirmation.</p>
+            </div>
+            <figure class="case-art callout">
+              <img src="./assets/replay-before.webp" width="482" height="78" alt="Recorded baseline: 35 of 60 succeeded, 25 timed out, 95 retries, p95 latency 595 milliseconds" loading="lazy">
+              <figcaption>Restore reliable confirmations without creating duplicate orders or changing prices.</figcaption>
+            </figure>
+            <button class="case-next" type="button" data-go="step-replay" hidden>Replay the failure <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="case-view" id="view-replay">
+            <div class="case-copy">
+              <h3>Recreate the rush.</h3>
+              <p>Run the lab’s replay in the terminal. It sends two bursts of 30 order attempts and records the client-visible outcomes.</p>
+            </div>
+            <div class="case-art command-art" data-ui>
+              <pre><code><span aria-hidden="true">$ </span>node replay.mjs</code></pre>
+              <dl class="readout"><div><dt>Confirmed</dt><dd>35 / 60</dd></div><div><dt>Timed out</dt><dd class="failure">25</dd></div><div><dt>Retries</dt><dd>95</dd></div></dl>
+            </div>
+            <button class="case-next" type="button" data-go="step-trace" hidden>Trace a request <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="case-view" id="view-trace">
+            <div class="case-copy">
+              <h3>Follow one request.</h3>
+              <p>Match a request ID in the container logs to see what the service did after the browser stopped waiting.</p>
+            </div>
+            <div class="case-art trace-art" data-ui>
+              <details id="trace-browser" name="request-layer" open>
+                <summary>Browser</summary>
+                <p>The recorded run shows 25 client-visible timeouts. A timed-out request doesn’t tell you whether PostgreSQL committed the write.</p>
+              </details>
+              <details id="trace-api" name="request-layer">
+                <summary>Node.js API</summary>
+                <p>Match a replay’s request ID in Container logs. Did the service finish after the browser stopped waiting?</p>
+              </details>
+              <details id="trace-db" name="request-layer">
+                <summary>PostgreSQL</summary>
+                <p>Inspect the pricing query’s execution plan. How much data does the database read to return a single price?</p>
+              </details>
+            </div>
+            <button class="case-next" type="button" data-go="step-verify" hidden>Compare both runs <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="case-view" id="view-verify">
+            <div class="case-copy">
+              <h3>Run the same test.</h3>
+              <p>Replay the same workload after your change. Then submit your saved files so Incident Lab can check the fix in a fresh environment.</p>
+            </div>
+            <div class="case-art compare-art" data-ui>
+              <table>
+                <caption>Recorded replay results</caption>
+                <thead><tr><th scope="col">Run</th><th scope="col">Confirmed</th><th scope="col">Timed out</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Broken starter</th><td>35 / 60</td><td class="failure">25</td></tr>
+                  <tr><th scope="row">After the fix</th><td>60 / 60</td><td class="success">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <a class="case-next" href="#setup">Run the full lab <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="console-foot">This walkthrough shows a recorded run. The live lab runs on your machine.</p>
+      </section>
+      <a class="incident-film-link" href="./assets/production-demo.mp4">Watch the 15-second incident film</a>
+      </div>
+    </section>
+
+    <section id="workbench" class="workbench" aria-labelledby="workbench-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="workbench-title" data-reveal>Two ways to practice.</h2>
+          <p data-reveal>Pick a challenge and Incident Lab starts the broken app and its dependencies. You do the investigating, editing, and testing.</p>
+        </div>
+        <div class="practice-grid">
+          <article class="practice">
+            <h3 data-reveal>Domain Labs</h3>
+            <p data-reveal>Focus on one skill: fix an API, investigate a database bug, or get a Kubernetes service reachable. Some labs build on each other, like the Go track.</p>
+            <figure data-reveal>
+              <img src="./assets/bookings-catalog.webp" alt="Merge overlapping bookings in the Domain Labs catalog, with a language selector" width="1100" height="330" loading="lazy">
+              <figcaption>Fix the same bookings API in JavaScript, Go, or Python.</figcaption>
+            </figure>
+          </article>
+          <article class="practice">
+            <h3 data-reveal>3 AM Incidents</h3>
+            <p data-reveal>Start with an alert and customer impact. Trace symptoms across the system, then prove that your change fixes the problem without breaking the rules.</p>
+            <figure data-reveal>
+              <img src="./assets/replay-after.webp" alt="Recorded results after the repair: all 60 succeeded with no timeouts or retries" width="482" height="78" loading="lazy">
+              <figcaption>Replay the same traffic to verify that the failure is gone.</figcaption>
+            </figure>
+          </article>
+        </div>
+        <div class="workflow" aria-label="What is in a workspace">
+          <p data-reveal><strong>Reproduce.</strong> Use the brief, terminal, and logs to test what you think is happening.</p>
+          <p data-reveal><strong>Repair.</strong> Edit the files yourself. The optional AI assistant can read files and logs, but can’t edit or run commands.</p>
+          <p data-reveal><strong>Verify.</strong> Submit your saved files, review the diff, and reveal the diagnosis when you’re ready.</p>
+        </div>
+        <figure class="cluster">
+          <img data-reveal src="./assets/cluster-lab.webp" alt="Kubernetes lab: Pods ready, Service unreachable" width="734" height="234" loading="lazy">
+          <figcaption data-reveal>Use <code>kubectl</code> and Helm in a disposable local cluster. Submit the chart to verify it in a fresh one.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="setup" class="setup" aria-labelledby="setup-title">
+      <div class="frame setup-layout">
+        <div>
+          <h2 id="setup-title" data-reveal>Install Incident Lab.</h2>
+          <p data-reveal>Labs run on your computer. Install <a href="https://nodejs.org/en/download">Node.js 22+</a> and start <a href="https://docs.docker.com/get-started/get-docker/">Docker with Compose</a> in Linux-container mode.</p>
+          <a class="action source-download" href="./downloads/incident-lab.tar" download>Download source <span aria-hidden="true">↓</span></a>
+          <p data-reveal>Extract the archive, open a terminal in the extracted project folder, and run a command below. No separate npm install is needed.</p>
+        </div>
+        <div class="setup-command" data-tabs data-reveal>
+          <div class="tablist" hidden aria-label="Choose which lab runtimes to build">
+            <button type="button" id="setup-core" aria-controls="command-core">Core labs</button>
+            <button type="button" id="setup-all" aria-controls="command-all">All runtimes</button>
+          </div>
+          <div id="command-core" class="command-option" data-command>
+            <p>Start the workbench and the base runtime.</p>
+            <div class="command-row"><pre><code>node scripts/lab.mjs</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+            <p class="copy-status" role="status"></p>
+          </div>
+          <div id="command-all" class="command-option" data-command>
+            <p>Also build the Go, Python, and Kubernetes runtimes.</p>
+            <div class="command-row"><pre><code>node scripts/lab.mjs --all-runtimes</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+            <p class="copy-status" role="status"></p>
+          </div>
+          <p class="setup-note">On your first run, sign in with the credentials printed in your terminal.</p>
+          <div class="local-ready">
+            <p>Already running Incident Lab?</p>
+            <a class="text-link" href="http://127.0.0.1:4310/#practice/domains?domain=Caching&amp;q=A+price+that+will+not+change">Open the pricing lab in your local workbench <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">Incident Lab</a>
+    <p><a href="https://github.com/Arya-shivam/incident-lab">Source on GitHub</a> · MIT-licensed · Runs locally</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

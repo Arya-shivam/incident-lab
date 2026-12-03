@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#6b917f" stop-opacity=".27"/><stop offset=".42" stop-color="#547565" stop-opacity=".12"/><stop offset="1" stop-color="#a5bfa9" stop-opacity=".48"/></linearGradient>
+    <path id="lane" d="M-120 485h116c170 0 176 150 355 150h204c145 0 162-113 232-164l163-118c85-62 16-193 128-268l215-143h260"/>
+    <g id="bus" stroke="url(#ink)" stroke-width="1.1"><use href="#lane"/><use href="#lane" y="7"/><use href="#lane" y="14"/><use href="#lane" y="21"/><use href="#lane" y="28"/><use href="#lane" y="35"/><use href="#lane" y="42"/><use href="#lane" y="49"/></g>
+    <pattern id="perforations" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#769785"/></pattern>
+  </defs>
+  <path d="M670 680 1060 260l380-80v500Z" fill="#13201d"/>
+  <path d="M742 680 1132 280l308-68v468Z" fill="url(#perforations)" opacity=".21"/>
+  <use href="#bus"/><use href="#bus" y="56"/><use href="#bus" y="112"/>
+</svg>
