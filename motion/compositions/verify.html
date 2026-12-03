@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #verify-compare { top: 216px; }
+    #verify-table { margin: 16px 0 0 120px; width: 858px; aspect-ratio: 480 / 128; }
+    .verify-row-label { position: absolute; left: 0; }
+    #verify-after { top: 143px; }
+    #verify-before { top: 234px; }
+    #verify-submit { top: 592px; }
+    #verify-toolbar { margin-top: 16px; width: 570px; aspect-ratio: 190 / 48; }
+  </style>
+  <section id="root" data-composition-id="verify" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"verifyLine1","type":"string","label":"Headline line 1","default":"Verify,"},
+      {"id":"verifyLine2","type":"string","label":"Headline line 2","default":"then submit."},
+      {"id":"verifyNote","type":"string","label":"Replay result","default":"60 of 60 checkouts succeed on replay."},
+      {"id":"comparisonImage","type":"string","label":"Before and after replay screenshot","default":"assets/replay-comparison.png"},
+      {"id":"submitImage","type":"string","label":"Submission controls screenshot","default":"assets/submit-controls.png"}
+    ]'>
+    <header class="motion-header">
+      <p class="motion-label">Incident Lab / Checkout</p>
+      <p class="motion-label motion-accent">03 / Verify</p>
+    </header>
+    <div id="verify-copy" class="motion-copy">
+      <h1 class="motion-headline">
+        <span data-var-text="verifyLine1">Verify,</span>
+        <span data-var-text="verifyLine2">then submit.</span>
+      </h1>
+      <p id="verify-note" class="motion-note" data-var-text="verifyNote">60 of 60 checkouts succeed on replay.</p>
+    </div>
+    <figure id="verify-compare" class="motion-stage">
+      <figcaption class="motion-label">Same workload, two runs</figcaption>
+      <span id="verify-after" class="motion-label motion-accent verify-row-label">After</span>
+      <span id="verify-before" class="motion-label verify-row-label">Before</span>
+      <div id="verify-table" class="motion-plate">
+        <!-- practice-checkout-verified-desktop.jpg, crop 480×128 at (610,715). -->
+        <img id="verify-results-image" class="clip" data-start="0" data-duration="4" data-track-index="1"
+          data-beat="comparison" src="assets/replay-comparison.png" data-var-src="comparisonImage"
+          alt="Replay comparison: 60 of 60 succeeded with zero timeouts and 137 ms p95, up from 35 of 60 with 25 timeouts and 595 ms p95."
+        />
+      </div>
+    </figure>
+    <figure id="verify-submit" class="motion-stage">
+      <figcaption class="motion-label">Check and submit</figcaption>
+      <div id="verify-toolbar" class="motion-plate">
+        <!-- practice-checkout-verified-desktop.jpg, crop 190×48 at (1205,63). -->
+        <img id="verify-toolbar-image" class="clip" data-start="1.15" data-duration="2.85" data-track-index="2"
+          data-beat="submit" src="assets/submit-controls.png" data-var-src="submitImage"
+          alt="The workspace's Check and Submit snapshot controls."
+        />
+      </div>
+    </figure>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#verify-copy", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power2.out" }, 0);
+      tl.fromTo("#verify-compare", { clipPath: "inset(0% 0% 100% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#verify-note", { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power2.out" }, 0.42);
+      tl.fromTo("#verify-submit", { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, 1.15);
+      tl.to("#verify-copy, #verify-compare, #verify-submit",
+        { opacity: 0, duration: 0.18, ease: "power2.in" }, 3.8);
+      window.__timelines["verify"] = tl;
+    })();
+  </script>
+</template>

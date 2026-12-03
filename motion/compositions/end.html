@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #end-card {
+      position: absolute;
+      top: 320px;
+      left: 192px;
+      right: 192px;
+      display: grid;
+      justify-items: center;
+    }
+    #end-brand {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 48px;
+      font-size: 100px;
+      font-weight: 700;
+      letter-spacing: -0.062em;
+      line-height: 1.08;
+    }
+    #end-mark { width: 90px; height: 90px; flex: none; }
+    #end-cta {
+      margin-top: 53px;
+      padding-top: 24px;
+      border-top: 2px solid var(--accent);
+      color: var(--ink);
+      font-size: 43px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+  </style>
+  <section id="root" data-composition-id="end" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"tagline","type":"string","label":"Tagline","default":"Fix what broke."},
+      {"id":"brandName","type":"string","label":"Product name","default":"Incident Lab"},
+      {"id":"cta","type":"string","label":"Call to action","default":"Run it locally."}
+    ]'>
+    <div id="end-card" data-hold>
+      <p id="end-tagline" class="motion-label motion-accent" data-var-text="tagline">Fix what broke.</p>
+      <h1 id="end-brand">
+        <!-- Original product mark from apps/web/src/ui.tsx (no app dependency). -->
+        <svg id="end-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M5 8V4h18v20H5v-4M2 14h6l3-6 5 12 3-6h7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        </svg>
+        <span data-var-text="brandName">Incident Lab</span>
+      </h1>
+      <p id="end-cta" data-var-text="cta">Run it locally.</p>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#end-brand", { clipPath: "inset(0% 100% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.44, ease: "power4.out" }, 0);
+      tl.fromTo("#end-cta", { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.34);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

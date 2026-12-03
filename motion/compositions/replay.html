@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #replay-stage { top: 216px; }
+    #replay-pane { margin-top: 16px; aspect-ratio: 772 / 150; }
+    #replay-baseline { top: 522px; }
+    #replay-metrics { margin-top: 16px; aspect-ratio: 480 / 79; }
+  </style>
+  <section id="root" data-composition-id="replay" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"replayLine1","type":"string","label":"Headline line 1","default":"Follow the"},
+      {"id":"replayLine2","type":"string","label":"Headline line 2","default":"evidence."},
+      {"id":"replayNote","type":"string","label":"Investigation step","default":"Match replay runs to container logs."},
+      {"id":"replayPaneImage","type":"string","label":"Replay pane screenshot","default":"assets/replay-logs.png"},
+      {"id":"baselineImage","type":"string","label":"Baseline replay screenshot","default":"assets/replay-baseline.png"}
+    ]'>
+    <header class="motion-header">
+      <p class="motion-label">Incident Lab / Checkout</p>
+      <p class="motion-label motion-accent">02 / Investigate</p>
+    </header>
+    <div id="replay-copy" class="motion-copy">
+      <h1 class="motion-headline">
+        <span data-var-text="replayLine1">Follow the</span>
+        <span data-var-text="replayLine2">evidence.</span>
+      </h1>
+      <p class="motion-note" data-var-text="replayNote">Match replay runs to container logs.</p>
+    </div>
+    <figure id="replay-stage" class="motion-stage">
+      <figcaption id="replay-caption" class="motion-label">From the workspace</figcaption>
+      <div id="replay-pane" class="motion-plate">
+        <!-- practice-checkout-replay.jpg, crop 772×150 at (334,612). -->
+        <img id="replay-pane-image" class="clip" data-start="0" data-duration="3.6" data-track-index="1"
+          src="assets/replay-logs.png" data-var-src="replayPaneImage"
+          alt="The Replay and Container logs tabs above the Replay evidence pane."
+        />
+      </div>
+    </figure>
+    <figure id="replay-baseline" class="motion-stage">
+      <figcaption class="motion-label">Baseline replay</figcaption>
+      <div id="replay-metrics" class="motion-plate">
+        <!-- practice-checkout-baseline.jpg, crop 480×79 at (610,765). -->
+        <img id="replay-baseline-image" class="clip" data-start="0.8" data-duration="2.8" data-track-index="2"
+          data-beat="baseline" src="assets/replay-baseline.png" data-var-src="baselineImage"
+          alt="Baseline: 35 of 60 succeeded, with 25 timeouts, 95 retries, and 595 ms p95."
+        />
+      </div>
+    </figure>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#replay-copy", { x: -24, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.38, ease: "power4.out" }, 0.04);
+      tl.fromTo("#replay-caption", { opacity: 0 },
+        { opacity: 1, duration: 0.23, ease: "power2.out" }, 0.2);
+      tl.fromTo("#replay-baseline", { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.8);
+      window.__timelines["replay"] = tl;
+    })();
+  </script>
+</template>

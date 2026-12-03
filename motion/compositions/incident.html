@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #incident-stage { top: 216px; }
+    #incident-window { margin-top: 16px; aspect-ratio: 1056 / 642; }
+    #incident-lens { position: absolute; inset: 0; }
+  </style>
+  <section id="root" data-composition-id="incident" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"incidentLine1","type":"string","label":"Headline line 1","default":"Checkout"},
+      {"id":"incidentLine2","type":"string","label":"Headline line 2","default":"times out."},
+      {"id":"incidentNote","type":"string","label":"Context","default":"The release just went live."},
+      {"id":"incidentImage","type":"string","label":"Workspace screenshot","default":"assets/checkout-workspace.png"}
+    ]'>
+    <header class="motion-header">
+      <p class="motion-label">Incident Lab / Checkout</p>
+      <p class="motion-label motion-accent">01 / Incident</p>
+    </header>
+    <div class="motion-copy">
+      <h1 class="motion-headline">
+        <span data-var-text="incidentLine1">Checkout</span>
+        <span data-var-text="incidentLine2">times out.</span>
+      </h1>
+      <p id="incident-note" class="motion-note" data-var-text="incidentNote">The release just went live.</p>
+    </div>
+    <figure id="incident-stage" class="motion-stage">
+      <figcaption id="incident-caption" class="motion-label">Workspace capture</figcaption>
+      <div id="incident-window" class="motion-plate" data-layout-allow-overflow>
+        <div id="incident-lens">
+          <!-- practice-checkout-baseline.jpg, crop 1056×642 at (50,125). -->
+          <img id="incident-image" class="clip" data-start="0" data-duration="3.2" data-track-index="1"
+            src="assets/checkout-workspace.png" data-var-src="incidentImage"
+            alt="Checkout investigation workspace with its brief, code editor, and Replay pane."
+          />
+        </div>
+      </div>
+    </figure>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#incident-note", { opacity: 0 }, { opacity: 1, duration: 0.38, ease: "power3.out" }, 0.28);
+
+      // The yt-camera-move punch-in, flattened for UI. At the cut the Replay
+      // strip is at the same size/position in the baseline and replay captures.
+      const stageWidth = 978;
+      const pixelsToStage = stageWidth / 772;
+      const pushStart = 2.66;
+      const pushDuration = 0.53;
+      const cameraEase = "power2.inOut";
+      tl.fromTo("#incident-lens",
+        { x: 0, y: 0, scale: 1, transformOrigin: "0 0" },
+        { x: -284 * pixelsToStage, y: -487 * pixelsToStage, scale: 1056 / 772, duration: pushDuration, ease: cameraEase },
+        pushStart);
+      tl.fromTo("#incident-window",
+        { clipPath: "inset(0% 0% 0% 0%)" },
+        { clipPath: "inset(0% 0% 68.05% 0%)", duration: pushDuration, ease: cameraEase },
+        pushStart);
+      tl.to("#incident-caption", { opacity: 0, duration: 0.16, ease: "power2.in" }, 3.02);
+      window.__timelines["incident"] = tl;
+    })();
+  </script>
+</template>

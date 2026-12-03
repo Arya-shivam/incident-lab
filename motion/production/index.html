@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Incident Lab — Follow the failure</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1415;color:#f0f5ef;font:40px/1.2 Inter,system-ui,sans-serif}p,h1{margin:0}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0e1415}
+header{position:absolute;inset:100px 192px auto;display:flex;justify-content:space-between;color:#afc4ba;font-weight:600}
+.story{position:absolute;left:192px;top:195px;width:1510px;height:200px}.story h1{font-size:104px;letter-spacing:-.055em;line-height:1.04}.story p{margin-top:20px;color:#c7d9d0;font-size:46px}
+.stack{position:absolute;left:192px;right:192px;top:448px;display:grid;grid-template-columns:repeat(3,1fr);gap:105px}
+.node{background:#1c2926;border-radius:12px;padding:33px 34px 66px}.node strong{display:block;font-size:54px;letter-spacing:-.04em}.node span{display:block;margin-top:10px;color:#afc4ba}
+.route{position:absolute;inset:0;pointer-events:none}.track{stroke:#49655b;stroke-width:5}.route circle{opacity:0}.packet{fill:#a7e9cc}.retry{fill:#ffab91}
+.result{position:absolute;left:192px;right:192px;top:784px;display:flex;gap:90px;padding-top:26px;border-top:2px solid #49655b}.result strong{display:block;color:#a7e9cc;font-size:84px;font-variant-numeric:tabular-nums;line-height:1.03}.result span{color:#afc4ba;font-size:36px}.incident strong{color:#ffab91}
+.evidence{position:absolute;left:192px;right:192px;top:438px;color:#f0f5ef}.evidence-panel{background:#1c2926;padding:36px 48px;border-radius:12px}.evidence-panel p{color:#afc4ba}.evidence-panel code{display:block;font-size:54px;margin:10px 0 24px;color:#a7e9cc}.evidence-panel img{display:block;width:100%;height:auto;border-radius:5px}.end{position:absolute;inset:458px 192px auto;color:#a7e9cc}.end strong{font-size:116px;letter-spacing:-.06em}.end p{margin-top:18px;color:#c7d9d0;font-size:48px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="production" data-start="0" data-duration="14.5" data-width="1920" data-height="1080" data-fps="30">
+  <header><p>Incident Lab</p><p>Simulated production incident</p></header>
+  <div id="traffic" class="story clip" data-start="0" data-duration="2.5" data-track-index="1"><h1>Traffic hits the release.</h1><p>Two bursts. 30 order attempts each.</p></div>
+  <div id="failure" class="story clip" data-start="2.5" data-duration="3.5" data-track-index="1"><h1>The browser gives up.</h1><p>Slow queries hold connections. Immediate retries add load.</p></div>
+  <div id="investigate" class="story clip" data-start="6" data-duration="3.5" data-track-index="1"><h1>Follow the request ID.</h1><p>Match API logs. Inspect the query plan.</p></div>
+  <div id="recovered" class="story clip" data-start="9.5" data-duration="2.5" data-track-index="1"><h1>Fix it. Replay the load.</h1><p>Same workload. No timeouts. No retries.</p></div>
+  <div id="payoff" class="story clip" data-start="12" data-duration="2.5" data-track-index="1"><h1>Prove it under load.</h1><p>Incident Lab · Practice production debugging locally.</p></div>
+  <div class="stack"><div class="node" id="browser"><strong>Browser</strong><span>Request deadline</span></div><div class="node" id="api"><strong>Node.js API</strong><span>Logs &amp; request IDs</span></div><div class="node" id="db"><strong>PostgreSQL</strong><span>Query plan</span></div></div>
+  <svg class="route" viewBox="0 0 1920 1080" aria-hidden="true" data-layout-ignore>
+    <path class="track" d="M228 612H1692"/>
+    <circle class="packet" id="request-a" cx="228" cy="612" r="11"/>
+    <circle class="packet" id="request-b" cx="228" cy="612" r="11"/>
+    <circle class="retry" id="retry-a" cx="228" cy="612" r="11"/>
+    <circle class="retry" id="retry-b" cx="228" cy="612" r="11"/>
+    <circle class="packet" id="response" cx="1692" cy="612" r="11"/>
+  </svg>
+  <div id="baseline" class="result incident clip" data-start="0" data-duration="6" data-track-index="2"><p><strong>35 / 60</strong><span>Confirmed</span></p><p><strong>25</strong><span>Timed out</span></p><p><strong>95</strong><span>Retries</span></p></div>
+  <div id="evidence" class="evidence clip" data-start="6" data-duration="3.5" data-track-index="2"><div class="evidence-panel"><p>Reproduce the incident</p><code>node replay.mjs</code><img src="assets/replay-before.webp" width="482" height="78" alt="Recorded failing run: 35 succeeded, 25 timed out, 95 retries, p95 595 ms"></div></div>
+  <div id="verified" class="result clip" data-start="9.5" data-duration="2.5" data-track-index="2"><p><strong>60 / 60</strong><span>Confirmed</span></p><p><strong>0</strong><span>Timed out</span></p><p><strong>0</strong><span>Retries</span></p></div>
+  <div id="proof" class="end clip" data-start="12" data-duration="2.5" data-track-index="2"><div><strong>595 → 137 ms</strong><p>p95 latency across the recorded runs</p></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+for (const [id, at] of [['failure',2.5],['investigate',6],['recovered',9.5],['payoff',12]]) {
+  if (at) tl.fromTo(`#${id} > *`,{y:20,opacity:0},{y:0,opacity:1,duration:.37,stagger:.07,ease:'power3.out'},at);
+}
+function packet(id, at, distance, duration) {
+  tl.fromTo(id,{opacity:0,x:0},{opacity:1,duration:.09,immediateRender:false},at)
+    .to(id,{x:distance,duration,ease:'power1.inOut'},at)
+    .to(id,{opacity:0,duration:.18},at+duration);
+}
+packet('#request-a',.25,1464,1.75);
+packet('#request-b',.65,1250,1.75);
+packet('#retry-a',2.85,870,2.4);
+packet('#retry-b',3.25,830,2.3);
+packet('#request-a',9.67,1464,.7);
+packet('#response',10.39,-1464,.7);
+tl.fromTo('#db',{backgroundColor:'#1c2926'},{backgroundColor:'#492e28',duration:.38},2.7)
+  .to('.stack, .route',{opacity:0,y:26,duration:.24,ease:'power2.in'},5.76)
+  .fromTo('.evidence-panel',{scale:.91,y:26,opacity:0},{scale:1,y:0,opacity:1,duration:.43,ease:'power3.out'},6)
+  .fromTo('.evidence-panel img',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.48,ease:'power2.inOut'},6.65)
+  .to('.evidence-panel',{scale:.96,y:20,opacity:0,duration:.22,ease:'power2.in'},9.28)
+  .set('#db',{backgroundColor:'#294237'},9.5)
+  .to('.stack, .route',{opacity:1,y:0,duration:.22,ease:'power2.out'},9.5)
+  .fromTo('#verified p',{opacity:.35,y:16},{opacity:1,y:0,duration:.32,stagger:.07},9.5)
+  .to('.stack, .route',{opacity:0,y:-18,duration:.26,ease:'power2.in'},11.74)
+  .fromTo('#proof > div',{x:34,opacity:0},{x:0,opacity:1,duration:.38,ease:'power3.out'},12);
+window.__timelines = {production:tl};
+</script>
+</body>
+</html>
