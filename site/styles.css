@@ -46,6 +46,8 @@ img { display: block; width: 100%; height: auto; }
 .brand img { flex: none; width: 28px; }
 .topbar nav { display: flex; gap: clamp(14px, 3vw, 44px); align-items: center; }
 .topbar nav a, .footer > a:last-child { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.github-link { gap: 7px; min-width: 44px; justify-content: center; }
+.github-link svg { flex: none; }
 .topbar nav a:hover, .footer > a:last-child:hover, .text-link:hover, .case-next:hover { color: var(--bright); text-decoration: underline; }
 #backend-bug, #incident, #workbench, #setup { scroll-margin-top: 22px; }
 h1, .section-head h2, .setup h2 { font-weight: 690; line-height: .98; letter-spacing: -.058em; text-wrap: balance; }
@@ -184,9 +186,12 @@ figcaption { margin-top: 10px; }
   .footer { flex-wrap: wrap; }
   .footer p { order: 3; flex-basis: 100%; }
 }
-@media (max-width: 465px) {
+@media (max-width: 560px) {
   .topbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding-block-start: 10px; }
-  .topbar nav { width: 100%; justify-content: space-between; }
+  .topbar nav { width: 100%; justify-content: space-between; gap: 4px; }
+}
+@media (max-width: 390px) {
+  .github-link span { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-shader[data-rendered] { visibility: visible; }
