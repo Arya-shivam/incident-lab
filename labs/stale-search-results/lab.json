@@ -1,0 +1,46 @@
+{
+  "id": "stale-search-results",
+  "version": "1.0.0",
+  "title": "Search results from the past",
+  "domain": "Frontend",
+  "difficulty": "Intermediate",
+  "scenario": "A slow search response arrives after a newer query and overwrites the results the user just requested.",
+  "summary": "Debug a real delayed HTTP search and make current user intent own asynchronous view state.",
+  "duration": "30–45 min",
+  "stack": [
+    "JavaScript modules",
+    "Browser DOM",
+    "Node.js",
+    "HTTP",
+    "Docker"
+  ],
+  "brief": "Open the live Fieldnotes handbook preview and use Reproduce race. A single-character request takes 650 ms, while a more specific query takes 80 ms. Both execute real HTTP searches over the local document corpus. Fix search.mjs so only the latest user intent can publish results, loading or error state. Empty input must clear immediately and disposal must prevent further publication. Keep the browser controller export and API contract; do not mask the race with arbitrary delays.",
+  "objectives": [
+    "Observe start order and completion order in the real browser preview.",
+    "Separate request completion from authority to update the view.",
+    "Handle obsolete failures, cleared input and disposal.",
+    "Use deterministic deferred promises to reason about asynchronous behavior."
+  ],
+  "reproduction": [
+    "Open the browser preview for the running attempt.",
+    "Select Reproduce race, which types n followed by node.",
+    "Compare the input, Results query and Request activity after the slower response completes.",
+    "Inspect app.mjs and the exported createSearchController in search.mjs.",
+    "Repeat by clearing the input while a request remains pending."
+  ],
+  "hints": [
+    "Requests finish in network order, not necessarily in the order the user created them.",
+    "The same ownership rule needs to cover success, errors, loading, an empty query and disposal.",
+    "Consider tracking which user intent a completion belongs to. Cancellation can save work, but a completion must still be safe if cancellation arrives too late."
+  ],
+  "services": [],
+  "entrypoint": [
+    "node",
+    "server.mjs"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "explanation": "The starter renders every fulfilled or rejected search, so whichever promise settles last controls the view even if it belongs to an obsolete query. The reference increments a generation number for every new input, including clearing it. Each completion checks its captured generation and the disposal flag before publishing. Current failures remain visible, stale failures are ignored, and clearing cannot be undone by a late response. The same exported controller drives the real preview and deterministic private tests with manually resolved or rejected promises. The server delay stays intact: the fix is ownership of state, not an artificial scheduling workaround.",
+  "runtime": "node",
+  "language": "JavaScript"
+}

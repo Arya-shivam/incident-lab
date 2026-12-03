@@ -1,0 +1,62 @@
+{
+  "id": "go-postgres-transactions",
+  "version": "1.0.0",
+  "title": "Move money atomically",
+  "domain": "Database",
+  "runtime": "go",
+  "language": "Go",
+  "lesson": {
+    "order": 4,
+    "concepts": [
+      "pgx and context propagation",
+      "SQL transactions and rollback",
+      "real PostgreSQL integration tests"
+    ],
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "pgx transactions",
+        "url": "https://pkg.go.dev/github.com/jackc/pgx/v5#Conn.Begin"
+      }
+    ]
+  },
+  "difficulty": "Intermediate",
+  "scenario": "Implement account transfers that cannot lose money when the second database update fails.",
+  "summary": "Implement account transfers that cannot lose money when the second database update fails.",
+  "duration": "45–75 min",
+  "stack": [
+    "Go 1.25",
+    "PostgreSQL 16",
+    "pgx/v5 v5.7.5"
+  ],
+  "brief": "Implement account transfers that cannot lose money when the second database update fails. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+  "objectives": [
+    "Practice pgx and context propagation.",
+    "Practice SQL transactions and rollback.",
+    "Practice real PostgreSQL integration tests."
+  ],
+  "reproduction": [
+    "Read README.md and inspect the exported API.",
+    "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+    "Fix behavior and add your own regression tests, then run Check."
+  ],
+  "hints": [
+    "Treat the documented input/output contract as the source of truth.",
+    "Use small tests to isolate one behavior before changing code."
+  ],
+  "services": [
+    "postgres"
+  ],
+  "entrypoint": [
+    "go",
+    "run",
+    "./cmd/server"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 180,
+  "explanation": "The reference validates the transfer, begins one pgx transaction, checks the source row under FOR UPDATE, performs a guarded debit and verifies that the destination exists. A deferred rollback covers every early return, including a real PostgreSQL exception during credit. Only a successful Commit publishes changes. Integration tests isolate their own schema and assert balances after success and failed transfers."
+}

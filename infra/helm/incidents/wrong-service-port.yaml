@@ -1,0 +1,3 @@
+# Incident: pods are ready, but requests through the Service fail.
+service:
+  targetPort: 3001

@@ -1,0 +1,45 @@
+{
+  "id": "checkout-timeout",
+  "version": "1.0.0",
+  "title": "Checkout is timing out after tonight's release",
+  "domain": "Backend",
+  "runtime": "node",
+  "language": "JavaScript",
+  "difficulty": "Intermediate",
+  "duration": "45–60 min",
+  "stack": ["Node.js", "Browser Fetch", "PostgreSQL 16", "SQL"],
+  "incident": {
+    "alert": "Customers are seeing checkout time out after tonight's release.",
+    "impact": "Shoppers can't tell whether their order went through. Some are submitting again.",
+    "severity": "SEV-2"
+  },
+  "scenario": "The evening checkout release went out before a routine traffic burst. Some shoppers now wait for confirmation and see a timeout instead.",
+  "summary": "Restore reliable checkout under the same traffic that reproduced the incident.",
+  "brief": "Customers report that checkout times out and leaves them unsure whether an order was placed. Tonight's release was the last change before the first reports. Run `node replay.mjs` in the terminal to recreate the burst. Restore reliable confirmations under that same workload without creating duplicate orders or changing what customers are charged.",
+  "objectives": [
+    "Reproduce the reported behavior and use request IDs to collect evidence.",
+    "Restore checkout confirmations under the same workload while preserving order and price correctness.",
+    "Replay after the change and note the evidence for your diagnosis and recovery."
+  ],
+  "reproduction": [
+    "Run `node replay.mjs` in the terminal.",
+    "Record the run ID, checkout outcomes and p95. Match that run ID to requests in Logs.",
+    "Run the same replay after your change and compare the results."
+  ],
+  "hints": [
+    "Pick one checkout from the replay and use its ID to distinguish what the shopper saw from what the service completed.",
+    "Compare how much data one checkout returns with how much work it does before the response. Inspect an actual plan with buffer counts.",
+    "A timeout does not tell the caller whether an order committed. For one checkout ID, compare how many times the caller sends it before it gives the shopper a result."
+  ],
+  "services": ["postgres"],
+  "entrypoint": ["node", "server.mjs"],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 45,
+  "explanation": "Two release changes compounded each other. Checkout materialized the current price for every market and SKU before selecting one. The result was correct, but every order repeated a catalog-wide computation and held a connection while other shoppers waited. The browser then immediately re-sent ambiguous timeouts; that added traffic to the same queue. Match a replay's request IDs to the service logs: a shopper can time out while the original attempt still commits. The reference moves market, SKU, and effective-date predicates into the price lookup and uses the existing ordered index to stop at the newest eligible row, breaking timestamp ties by event ID. The client reports uncertainty after one send; the shopper can try again with the original checkout key, which returns the stored receipt without creating another order or repricing it. The grader checks real HTTP receipts and order rows, actual PostgreSQL logical buffer work, and client send counts under a controlled timeout. Wall time is a replay observation, not a pass threshold.",
+  "resources": [
+    { "title": "PostgreSQL: Using EXPLAIN", "url": "https://www.postgresql.org/docs/16/using-explain.html" },
+    { "title": "PostgreSQL: Indexes and ORDER BY", "url": "https://www.postgresql.org/docs/16/indexes-ordering.html" },
+    { "title": "AWS Builders' Library: Timeouts, retries, and backoff with jitter", "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" }
+  ]
+}

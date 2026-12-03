@@ -1,0 +1,11 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {"name": "{{ .Release.Name }}-go-config"},
+  "data": {
+    "HOST": "0.0.0.0",
+    "PORT": "3001",
+    "MESSAGE": {{ .Values.config.message | quote }},
+    "SHUTDOWN_TIMEOUT": {{ .Values.config.shutdownTimeout | quote }}
+  }
+}

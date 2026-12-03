@@ -1,0 +1,6 @@
+apiVersion: v2
+name: incident-target
+description: Disposable service for practicing Kubernetes and Helm incident investigation
+version: 0.1.0
+appVersion: "1.0.0"
+type: application

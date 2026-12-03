@@ -1,0 +1,61 @@
+{
+  "id": "go-operations-helm",
+  "version": "1.0.0",
+  "title": "Operate and package a Go service",
+  "domain": "DevOps",
+  "runtime": "go",
+  "language": "Go",
+  "lesson": {
+    "order": 6,
+    "concepts": [
+      "environment configuration validation",
+      "signal-driven graceful HTTP shutdown",
+      "Helm values and chart packaging"
+    ],
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "Helm template",
+        "url": "https://helm.sh/docs/helm/helm_template/"
+      }
+    ]
+  },
+  "difficulty": "Advanced",
+  "scenario": "Make a configurable Go service drain in-flight traffic and package matching Kubernetes configuration in Helm.",
+  "summary": "Make a configurable Go service drain in-flight traffic and package matching Kubernetes configuration in Helm.",
+  "duration": "45–75 min",
+  "stack": [
+    "Go 1.25",
+    "HTTP",
+    "Helm",
+    "Kubernetes manifests"
+  ],
+  "brief": "Make a configurable Go service drain in-flight traffic and package matching Kubernetes configuration in Helm. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+  "objectives": [
+    "Practice environment configuration validation.",
+    "Practice signal-driven graceful HTTP shutdown.",
+    "Practice Helm values and chart packaging."
+  ],
+  "reproduction": [
+    "Read README.md and inspect the exported API.",
+    "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+    "Fix behavior and add your own regression tests, then run Check."
+  ],
+  "hints": [
+    "Treat the documented input/output contract as the source of truth.",
+    "Use small tests to isolate one behavior before changing code."
+  ],
+  "services": [],
+  "entrypoint": [
+    "go",
+    "run",
+    "./cmd/server"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 180,
+  "explanation": "The reference validates PORT and SHUTDOWN_TIMEOUT, honors the configured greeting, and uses http.Server.Shutdown with a fresh timeout context after termination signals. The listener stops accepting while in-flight handlers drain; a timeout forcibly closes remaining connections and returns an error. Chart values drive the ConfigMap, listener port, Service, and named probes consistently. Private tests run the actual executable, real TCP shutdown behavior, and helm package/template on the packaged chart. Actual cluster deployment belongs in the Kubernetes track; this lesson has no Docker socket or cluster credentials."
+}

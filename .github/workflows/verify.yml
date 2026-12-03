@@ -1,0 +1,27 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: docker compose config --quiet
+      - run: npm run runtime:build
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4.3.0
+        with:
+          version: v3.19.0
+      - run: helm lint infra/helm/incident-target
+      - run: helm template practice infra/helm/incident-target --namespace incident-practice > /tmp/healthy.yaml
+      - run: helm template practice infra/helm/incident-target -f infra/helm/incidents/bad-readiness.yaml > /tmp/incident.yaml

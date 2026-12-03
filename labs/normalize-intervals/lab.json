@@ -1,0 +1,45 @@
+{
+  "id": "normalize-intervals",
+  "version": "1.0.0",
+  "title": "Merge overlapping bookings",
+  "domain": "Backend",
+  "runtime": "node",
+  "language": "JavaScript",
+  "variants": [
+    { "language": "Go", "runtime": "go", "entrypoint": ["go", "run", "."] },
+    { "language": "Python", "runtime": "python", "entrypoint": ["python3", "server.py"] }
+  ],
+  "difficulty": "Guided",
+  "scenario": "A room-booking API returns reservations in the order it receives them, so the availability screen shows overlapping blocks instead of one block of busy time.",
+  "summary": "Normalize a batch of bookings into sorted, non-overlapping time ranges without joining bookings that only touch.",
+  "duration": "20–30 min",
+  "stack": ["HTTP", "JSON"],
+  "brief": "Repair POST /bookings/normalize so it returns sorted busy intervals instead of echoing the submitted bookings. Each pair uses minutes from 0 to 1440 and includes the start but not the end. Bookings that overlap must be merged; bookings that only touch must stay separate unless another booking overlaps both. Preserve the supplied input validation and keep each request independent. README.md documents the complete contract and the file to repair in your chosen language.",
+  "objectives": [
+    "Turn a batch of possibly overlapping bookings into sorted busy intervals.",
+    "Distinguish overlap from touching boundaries and handle contained bookings.",
+    "Verify the endpoint's JSON output and status with repeatable HTTP requests."
+  ],
+  "reproduction": [
+    "Read README.md and confirm GET /health is healthy on port 3000.",
+    "POST the example bookings from README.md to /bookings/normalize.",
+    "Compare the starter's echoed list with the expected sorted busy intervals.",
+    "Repair the normalization function, repeat the request, and run Check."
+  ],
+  "hints": [
+    "Consider which ordering makes it possible to decide whether the next booking overlaps the most recent busy interval.",
+    "Compare the next start to the current end. Equality matters for half-open intervals.",
+    "If one booking is entirely inside another, the busy interval must not end earlier."
+  ],
+  "services": [],
+  "entrypoint": ["node", "server.mjs"],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 120,
+  "explanation": "The starter validates the input but echoes it. The reference sorts the validated pairs by start, then compares each start to the end of the last output interval. A strictly earlier start overlaps; extend the end only if the new booking ends later. At equality, a new interval is required because the previous interval excludes its end. Sorting makes each decision local to the last interval, including chains of overlaps and bookings contained in earlier ones. All working state belongs to the current request.",
+  "resources": [
+    { "title": "MDN: Array.prototype.sort()", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" },
+    { "title": "Go standard library: slices.SortFunc", "url": "https://pkg.go.dev/slices#SortFunc" },
+    { "title": "Python documentation: Sorting Techniques", "url": "https://docs.python.org/3.11/howto/sorting.html" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "go-testing-edges",
+  "version": "1.0.0",
+  "title": "Tests beyond the happy path",
+  "domain": "Backend",
+  "runtime": "go",
+  "language": "Go",
+  "lesson": {
+    "order": 2,
+    "concepts": [
+      "table-driven tests and subtests",
+      "slices and non-mutation",
+      "floating-point edge cases"
+    ],
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "Add a Go test",
+        "url": "https://go.dev/doc/tutorial/add-a-test"
+      }
+    ]
+  },
+  "difficulty": "Guided",
+  "scenario": "Summarize sensor readings and learn why positive examples miss negative, empty, and invalid inputs.",
+  "summary": "Summarize sensor readings and learn why positive examples miss negative, empty, and invalid inputs.",
+  "duration": "25–40 min",
+  "stack": [
+    "Go 1.25"
+  ],
+  "brief": "Summarize sensor readings and learn why positive examples miss negative, empty, and invalid inputs. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+  "objectives": [
+    "Practice table-driven tests and subtests.",
+    "Practice slices and non-mutation.",
+    "Practice floating-point edge cases."
+  ],
+  "reproduction": [
+    "Read README.md and inspect the exported API.",
+    "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+    "Fix behavior and add your own regression tests, then run Check."
+  ],
+  "hints": [
+    "Treat the documented input/output contract as the source of truth.",
+    "Use small tests to isolate one behavior before changing code."
+  ],
+  "services": [],
+  "entrypoint": [],
+  "port": 0,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 180,
+  "explanation": "The reference rejects empty/non-finite readings, initializes extrema from the first actual reading, and divides by the correct count without changing the caller slice. The public tests demonstrate table-driven testing; independent private tests exercise behavior on unseen cases rather than inspecting tests as text."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "duplicate-webhook",
+  "version": "1.0.0",
+  "title": "The payment that landed twice",
+  "domain": "Backend",
+  "difficulty": "Intermediate",
+  "scenario": "A payment provider retries an acknowledged webhook. The order balance increases again, and retries can arrive concurrently.",
+  "summary": "Trace duplicate side effects and make payment delivery idempotent without losing distinct events.",
+  "duration": "35–50 min",
+  "stack": [
+    "Node.js",
+    "HTTP",
+    "PostgreSQL 16",
+    "Docker"
+  ],
+  "brief": "You own the payment receiver after support reports inflated order balances. Reproduce a replay, inspect the persisted order and receipt state, and repair the handler. A stable eventId identifies one logical payment; transport can redeliver it any number of times. Acknowledged deliveries must survive process restarts. Preserve the HTTP contract, reject invalid input, and ensure a failed delivery can be retried after its missing order is created.",
+  "objectives": [
+    "Reproduce sequential and concurrent duplicate webhook delivery.",
+    "Separate transport delivery from a durable payment effect.",
+    "Keep idempotency decisions and order updates atomic.",
+    "Preserve distinct concurrent payments and failed-delivery retryability."
+  ],
+  "reproduction": [
+    "Read README.md and confirm GET /health is healthy.",
+    "POST /orders with {\"id\":\"order-1\"}.",
+    "POST /webhooks/payment twice with {\"eventId\":\"evt-1\",\"orderId\":\"order-1\",\"amountCents\":725}.",
+    "GET /orders/order-1 and compare totalCents with one logical payment.",
+    "Inspect handler.mjs and the PostgreSQL receipt table, then repeat with concurrent deliveries."
+  ],
+  "hints": [
+    "Compare the provider event identity with the state the receiver actually persists.",
+    "Two requests can observe the same precondition before either finishes; test simultaneous delivery, not just a second curl.",
+    "Consider which database constraint arbitrates ownership of an event and which writes must commit or roll back together."
+  ],
+  "services": [
+    "postgres"
+  ],
+  "entrypoint": [
+    "node",
+    "server.mjs"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "explanation": "The starter unconditionally increments the balance and never persists event identity. A process-local Set or a separate check-then-write can still lose state on restart or race under concurrency. The reference handler opens a PostgreSQL transaction, verifies and locks the order, inserts a receipt protected by a unique event ID, and applies the increment only when that insert owns the event. Both effects commit together; errors roll back both. Concurrent duplicate deliveries wait on database locks and acknowledge without repeating the side effect. A rejected unknown-order event consumes no receipt, so a subsequent valid retry works. The grader exercises replays, twelve simultaneous duplicates, distinct concurrent events and failed-delivery retries.",
+  "runtime": "node",
+  "language": "JavaScript"
+}

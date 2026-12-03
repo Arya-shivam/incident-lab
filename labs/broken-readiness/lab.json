@@ -1,0 +1,48 @@
+{
+  "id": "broken-readiness",
+  "version": "1.0.0",
+  "title": "Alive, but not ready",
+  "domain": "DevOps",
+  "difficulty": "Guided",
+  "scenario": "The Dispatch process runs and logs a listener, but port 3000, service traffic and the readiness probe are unreachable.",
+  "summary": "Trace application binding through Docker, a Kubernetes Service and a real Helm chart.",
+  "duration": "30–45 min",
+  "stack": [
+    "Node.js",
+    "Docker",
+    "PostgreSQL 16",
+    "Kubernetes",
+    "Helm"
+  ],
+  "brief": "A deployment stays unhealthy despite a running process. Keep the public service contract at port 3000 and preserve both health probes. Compare explicit application configuration, the process log, environment defaults, the Helm container port and Service targetPort. The terminal remains usable while the application is unhealthy, and saving configuration automatically restarts the entrypoint. The included Helm chart mounts the same source and configuration for an optional local-cluster exercise; Docker checks do not require a Kubernetes cluster.",
+  "objectives": [
+    "Distinguish a running process from a reachable service.",
+    "Trace actual listening ports versus declared container and Service ports.",
+    "Retain separate liveness and dependency-aware readiness endpoints.",
+    "Understand ConfigMaps, probe routing and Helm-triggered rollouts."
+  ],
+  "reproduction": [
+    "Use the terminal and logs even though the preview reports the app unhealthy.",
+    "Run curl --max-time 2 -i http://localhost:3000/livez.",
+    "Compare chart/files/config.json with chart/values.yaml and the listening log.",
+    "Use the README node command to query the explicitly configured listener.",
+    "Save the fix, let the supervisor restart, then request /livez, /readyz and / on port 3000."
+  ],
+  "hints": [
+    "Find the actual listening socket before changing the readiness endpoint.",
+    "Declaring containerPort does not instruct a Node process to bind that port. Explicit application config may override environment defaults.",
+    "Trace each hop: Service targetPort, probe port, declared container port and the server configuration read at startup. Keep them consistent without disabling health checks."
+  ],
+  "services": [
+    "postgres"
+  ],
+  "entrypoint": [
+    "node",
+    "server.mjs"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "explanation": "The explicit config file binds Dispatch to 3001 while the runtime, Helm Service targetPort and probe container port all expect 3000. Merely declaring a container port cannot change a process socket. The reference changes chart/files/config.json to port 3000; source code and health checks need no modification. The supervisor restarts the local process after the save, and a fresh grading container honors the fixed configuration from startup. Liveness still proves that the HTTP process responds independently of database state; readiness still executes a real PostgreSQL query and returns 503 when that dependency is unavailable. The Helm chart packages the same config and application source as a ConfigMap, uses a checksum for upgrades, and includes an ephemeral training PostgreSQL deployment. Checks connect through the expected port and verify application identity, bound port, liveness and database-aware readiness.",
+  "runtime": "node",
+  "language": "YAML"
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fieldnotes · Knowledge search</title><link rel="stylesheet" href="/styles.css"></head>
+<body><header><a href="/" aria-label="Fieldnotes home">Fieldnotes</a><span>Engineering handbook</span></header>
+<main><section aria-labelledby="title"><h1 id="title">Knowledge search</h1><p>Find an operational guide. Results should always follow what you typed most recently.</p>
+<label for="query">Search the handbook</label><div class="controls"><input id="query" type="search" placeholder="Try node, cache or Helm" maxlength="80" autocomplete="off"><button id="reproduce" type="button">Reproduce race</button></div>
+<p class="instruction">The reproduction types “n”, then “node”. Single-character searches take 650 ms; longer searches take 80 ms.</p>
+<div class="result-heading"><h2>Results</h2><p id="status" role="status" aria-live="polite">Type to search 8 operational guides.</p></div>
+<ul id="results" aria-label="Search results"></ul></section>
+<aside aria-labelledby="activity-title"><h2 id="activity-title">Request activity</h2><p>Compare completion order with the query shown in Results.</p><ol id="activity" aria-live="polite"></ol></aside></main>
+<noscript>This search needs JavaScript. The JSON API is available at /api/search?q=node.</noscript>
+<script type="module" src="/app.mjs"></script></body></html>

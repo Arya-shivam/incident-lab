@@ -1,0 +1,54 @@
+{
+  "id": "go-functions-errors",
+  "version": "1.0.0",
+  "title": "Functions that explain failure",
+  "domain": "Backend",
+  "runtime": "go",
+  "language": "Go",
+  "lesson": {
+    "order": 1,
+    "concepts": [
+      "functions and multiple return values",
+      "integer arithmetic",
+      "sentinel errors and errors.Is"
+    ],
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "Error handling and Go",
+        "url": "https://go.dev/blog/error-handling-and-go"
+      }
+    ]
+  },
+  "difficulty": "Guided",
+  "scenario": "Build a shipping quote function that returns accurate prices and useful errors.",
+  "summary": "Build a shipping quote function that returns accurate prices and useful errors.",
+  "duration": "25–40 min",
+  "stack": [
+    "Go 1.25"
+  ],
+  "brief": "Build a shipping quote function that returns accurate prices and useful errors. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+  "objectives": [
+    "Practice functions and multiple return values.",
+    "Practice integer arithmetic.",
+    "Practice sentinel errors and errors.Is."
+  ],
+  "reproduction": [
+    "Read README.md and inspect the exported API.",
+    "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+    "Fix behavior and add your own regression tests, then run Check."
+  ],
+  "hints": [
+    "Treat the documented input/output contract as the source of truth.",
+    "Use small tests to isolate one behavior before changing code."
+  ],
+  "services": [],
+  "entrypoint": [],
+  "port": 0,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 180,
+  "explanation": "The reference validates weight and region before calculating any charge. Rounding up uses (grams+999)/1000, so partial kilograms are not free. Known sentinel errors let callers distinguish invalid weight from unsupported region using errors.Is, without comparing message text."
+}

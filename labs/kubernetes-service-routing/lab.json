@@ -1,0 +1,49 @@
+{
+  "id": "kubernetes-service-routing",
+  "version": "1.0.0",
+  "title": "Pods ready, Service unreachable",
+  "domain": "DevOps",
+  "runtime": "kubernetes",
+  "language": "YAML",
+  "lesson": {
+    "order": 1,
+    "concepts": ["Disposable kind clusters", "Pod readiness", "Service port versus targetPort", "EndpointSlices", "Helm upgrades", "Live state versus saved manifests"],
+    "resources": [
+      {"title": "Kubernetes: debug Services", "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"},
+      {"title": "Kubernetes: Services", "url": "https://kubernetes.io/docs/concepts/services-networking/service/"},
+      {"title": "Helm upgrade", "url": "https://helm.sh/docs/helm/helm_upgrade/"}
+    ]
+  },
+  "difficulty": "Guided",
+  "scenario": "The practice deployment is running and Ready, but requests through its Service time out. Diagnose the actual cluster and repair the saved Helm values.",
+  "summary": "Use real kubectl and Helm commands against your own disposable Kubernetes cluster, then prove in-cluster Service traffic works.",
+  "duration": "25–40 min",
+  "stack": ["Kubernetes 1.34", "kind", "kubectl", "Helm 3", "Node.js 22"],
+  "brief": "This terminal-only lab provisions a real, disposable kind cluster. The practice namespace contains a Helm release named practice, a small HTTP Deployment, and a ClusterIP Service. The pods are healthy; the Service cannot reach their listening port. Read README.txt for diagnostic commands. Editing a file does NOT automatically apply it to Kubernetes: save chart/values.yaml and run helm upgrade --install practice ./chart -n practice. Check inspects the LIVE cluster; Submit recreates your saved chart in an independent cluster. Keep Service port 8080, /readyz, and /livez. Do not change or print credentials. Stop deletes the cluster and its live resources, but keeps your source files. Resume creates a fresh cluster from those files, so kubectl-only changes disappear. Reset also discards your edits. This is trusted personal Docker practice, not a hostile multi-user sandbox; kind nodes are privileged and use Docker Desktop memory.",
+  "objectives": [
+    "Inspect pods, a Deployment, a Service, and its EndpointSlices in a real cluster.",
+    "Distinguish the client-facing Service port from the pod's listening targetPort.",
+    "Prove a direct pod request succeeds while the same request through the Service fails.",
+    "Save the repair in Helm values, apply it, and verify real in-cluster HTTP traffic.",
+    "Understand that live checks and immutable saved-chart submissions test different state."
+  ],
+  "reproduction": [
+    "Read README.txt in the editor. The web preview is intentionally absent; use the terminal.",
+    "Run kubectl config current-context and kubectl get pods,deploy,svc -n practice.",
+    "Run kubectl get endpointslices -n practice -l kubernetes.io/service-name=practice -o yaml and inspect chart/values.yaml.",
+    "Run the README's in-cluster probe command; compare the Service request with a direct pod request.",
+    "Save the corrected values and run helm upgrade --install practice ./chart -n practice, then Check and Submit."
+  ],
+  "hints": [
+    "A Ready pod only proves its readiness probe succeeded. It does not prove a Service forwards to the correct socket.",
+    "The client uses Service port 8080. Trace targetPort to the Node process on 3000; containerPort is documentation, not a process configuration command.",
+    "Only service.targetPort needs to change. Keep the existing selector and health probes. Save the change and apply the chart: a kubectl patch alone will not survive Submit or Stop/Resume."
+  ],
+  "services": [],
+  "entrypoint": [],
+  "port": 0,
+  "cluster": {"chart": "chart", "release": "practice", "namespace": "practice"},
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 90,
+  "explanation": "The application listens on 0.0.0.0:3000 and both probes contact the named container port web (3000), so pods become Ready. The Service selects those pods correctly but forwards port 8080 to targetPort 3001, where nothing listens. EndpointSlices expose that incorrect destination. Changing service.targetPort to 3000 in chart/values.yaml and applying the chart repairs the path without disabling probes or changing the public port. The grader creates a real request pod and requests the Service DNS address for /, /readyz, and /livez; it does not accept a source-string match or readiness alone. Live checks inspect current resources, while submissions and resumed attempts recreate the saved chart, which is why the durable repair must be saved as well as applied. Stop removes only this attempt's kind nodes and credentials, preserving the workspace; Reset also restores starter files."
+}

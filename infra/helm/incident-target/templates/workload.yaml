@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-source
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  server.mjs: |
+    import http from 'node:http';
+    const started = Date.now();
+    const server = http.createServer((req, res) => {
+      res.setHeader('Content-Type', 'application/json');
+      if (req.url === '/ready') {
+        res.end(JSON.stringify({ready: true}));
+      } else if (req.url === '/') {
+        res.end(JSON.stringify({service: 'incident-target', uptimeSeconds: Math.floor((Date.now()-started)/1000)}));
+      } else {
+        res.statusCode = 404;
+        res.end(JSON.stringify({error: 'Route not found'}));
+      }
+      console.log(JSON.stringify({method:req.method,path:req.url,status:res.statusCode}));
+    });
+    server.listen(Number(process.env.PORT), '0.0.0.0');
+    process.on('SIGTERM', () => server.close(() => process.exit(0)));
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+      annotations:
+        checksum/config: {{ printf "%v" .Values.app | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          command: ["node", "/app/server.mjs"]
+          env:
+            - name: PORT
+              value: {{ .Values.app.port | quote }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.app.port }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.app.readinessPath }}
+              port: http
+            initialDelaySeconds: 1
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: source
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: source
+          configMap:
+            name: {{ .Release.Name }}-source
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}

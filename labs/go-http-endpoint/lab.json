@@ -1,0 +1,60 @@
+{
+  "id": "go-http-endpoint",
+  "version": "1.0.0",
+  "title": "Serve a real HTTP contract",
+  "domain": "Backend",
+  "runtime": "go",
+  "language": "Go",
+  "lesson": {
+    "order": 3,
+    "concepts": [
+      "net/http handlers and routing",
+      "JSON decoding and validation",
+      "status codes and shared state"
+    ],
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "Writing web applications",
+        "url": "https://go.dev/doc/articles/wiki/"
+      }
+    ]
+  },
+  "difficulty": "Intermediate",
+  "scenario": "Turn a small notes service into a predictable HTTP API with safe shared state.",
+  "summary": "Turn a small notes service into a predictable HTTP API with safe shared state.",
+  "duration": "45–75 min",
+  "stack": [
+    "Go 1.25",
+    "HTTP",
+    "JSON"
+  ],
+  "brief": "Turn a small notes service into a predictable HTTP API with safe shared state. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+  "objectives": [
+    "Practice net/http handlers and routing.",
+    "Practice JSON decoding and validation.",
+    "Practice status codes and shared state."
+  ],
+  "reproduction": [
+    "Read README.md and inspect the exported API.",
+    "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+    "Fix behavior and add your own regression tests, then run Check."
+  ],
+  "hints": [
+    "Treat the documented input/output contract as the source of truth.",
+    "Use small tests to isolate one behavior before changing code."
+  ],
+  "services": [],
+  "entrypoint": [
+    "go",
+    "run",
+    "./cmd/server"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 180,
+  "explanation": "The reference keeps one mutex-protected note store per Handler, validates one bounded JSON object, trims titles, and emits consistent status codes and JSON errors. IDs are monotonically assigned, collections are sorted by ID, and read responses copy values under the lock. Tests use actual TCP HTTP requests through httptest.NewServer."
+}

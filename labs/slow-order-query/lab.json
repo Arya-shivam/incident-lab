@@ -1,0 +1,48 @@
+{
+  "id": "slow-order-query",
+  "version": "1.0.0",
+  "title": "Twenty orders, a table of work",
+  "domain": "Database",
+  "difficulty": "Intermediate",
+  "scenario": "Customer order history returns only twenty rows but scans and sorts work from a 120000-row table.",
+  "summary": "Use actual PostgreSQL plans to reduce data access while preserving exact results and ordering.",
+  "duration": "40–60 min",
+  "stack": [
+    "Node.js",
+    "PostgreSQL 16",
+    "SQL",
+    "EXPLAIN ANALYZE",
+    "Docker"
+  ],
+  "brief": "Find why a correct-looking order endpoint does unnecessary database work. The lab seeds 120000 orders across 1000 customers. Keep that dataset intact and preserve the exported parameterized buildOrderQuery function used by the endpoint. Capture an EXPLAIN ANALYZE plan before and after your fix, including buffer work. Persistent schema improvements must initialize automatically on fresh services. Grading measures SQL correctness and actual pages touched rather than hardware-sensitive elapsed time.",
+  "objectives": [
+    "Read scan, filter, sort and limit nodes in an actual query plan.",
+    "Compare SQL predicate types with available access paths.",
+    "Align database access with the requested filter and newest-first order.",
+    "Verify exact rows for multiple customers using bounded buffer work."
+  ],
+  "reproduction": [
+    "GET /orders?customerId=42&limit=20&explain=1.",
+    "Run node explain.mjs 42 in the terminal.",
+    "Inspect orders.mjs, schema.mjs and existing indexes.",
+    "Compare the twenty returned rows with rows filtered and shared buffers touched.",
+    "After editing, capture another plan and check a different customer."
+  ],
+  "hints": [
+    "A small response does not imply a small amount of work; start with rows removed and buffers.",
+    "Check whether the predicate can use the stored column type directly, and how the requested sort interacts with the filter.",
+    "A suitable ordered access path can stop at the limit instead of visiting every matching row and sorting afterward. Functional-index and other safe bounded-work approaches are also valid."
+  ],
+  "services": [
+    "postgres"
+  ],
+  "entrypoint": [
+    "node",
+    "server.mjs"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "explanation": "The starter casts customer_id to text and has no supporting customer/order index. PostgreSQL examines the whole table and sorts the matches to produce twenty rows. The reference preserves typed parameter binding, compares the integer column directly, and creates an idempotent composite index on (customer_id, created_at DESC, id DESC). The equality prefix finds one customer and the ordered suffix supplies the deterministic newest-first result with an early limit. The private grader executes the exported query directly against PostgreSQL, compares exact fields and rows with a canonical query for multiple customers, and records baseline and candidate EXPLAIN ANALYZE BUFFERS plans. It accepts alternate correct SQL and indexes as long as actual access stays within 200 shared buffers and fewer than 2000 filtered rows; it never uses a wall-clock latency threshold or source-text matching.",
+  "runtime": "node",
+  "language": "JavaScript"
+}

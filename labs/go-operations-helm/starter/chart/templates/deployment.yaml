@@ -1,0 +1,30 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {"name": "{{ .Release.Name }}-go"},
+  "spec": {
+    "replicas": {{ .Values.replicaCount }},
+    "selector": {"matchLabels": {"app": "{{ .Release.Name }}-go"}},
+    "template": {
+      "metadata": {
+        "labels": {"app": "{{ .Release.Name }}-go"},
+        "annotations": {"checksum/config": {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum | quote }}}
+      },
+      "spec": {
+        "terminationGracePeriodSeconds": 35,
+        "securityContext": {"runAsNonRoot": true, "runAsUser": 10001, "runAsGroup": 10001},
+        "containers": [{
+          "name": "server",
+          "image": {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }},
+          "imagePullPolicy": {{ .Values.image.pullPolicy | quote }},
+          "envFrom": [{"configMapRef": {"name": "{{ .Release.Name }}-go-config"}}],
+          "ports": [{"name": "http", "containerPort": 8080}],
+          "readinessProbe": {"httpGet": {"path": "/health", "port": "http"}, "initialDelaySeconds": 1, "periodSeconds": 3},
+          "livenessProbe": {"httpGet": {"path": "/health", "port": "http"}, "initialDelaySeconds": 3, "periodSeconds": 5},
+          "resources": {"requests": {"cpu": "25m", "memory": "32Mi"}, "limits": {"cpu": "250m", "memory": "64Mi"}},
+          "securityContext": {"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true, "capabilities": {"drop": ["ALL"]}}
+        }]
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: dispatch
+version: 1.0.0
+appVersion: "1.0.0"
+description: Local incident exercise for service and readiness routing
+type: application

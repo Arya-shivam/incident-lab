@@ -1,0 +1,10 @@
+replicaCount: 1
+image:
+  repository: incident-lab-go-service
+  tag: local
+  pullPolicy: Never
+service:
+  port: 3000
+config:
+  message: Go service
+  shutdownTimeout: 5s

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: service-routing
+version: 1.0.0
+appVersion: "1.0.0"
+description: A real Service routing incident in a disposable practice cluster
+type: application

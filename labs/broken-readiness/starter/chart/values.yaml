@@ -1,0 +1,13 @@
+image:
+  repository: incident-lab-runtime
+  tag: local
+  pullPolicy: Never
+service:
+  port: 80
+  targetPort: 3000
+containerPort: 3000
+postgres:
+  image: postgres:16-alpine
+  user: lab
+  password: lab
+  database: lab

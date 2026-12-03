@@ -1,0 +1,55 @@
+{
+  "id": "go-concurrency-race",
+  "version": "1.0.0",
+  "title": "Concurrency without lost results",
+  "domain": "Backend",
+  "runtime": "go",
+  "language": "Go",
+  "lesson": {
+    "order": 5,
+    "concepts": [
+      "goroutines and WaitGroup",
+      "bounded worker pools",
+      "context cancellation and the race detector"
+    ],
+    "resources": [
+      {
+        "title": "A Tour of Go",
+        "url": "https://go.dev/tour/"
+      },
+      {
+        "title": "Go race detector",
+        "url": "https://go.dev/doc/articles/race_detector"
+      }
+    ]
+  },
+  "difficulty": "Advanced",
+  "scenario": "Build a bounded batch processor that preserves input order and shuts down every worker.",
+  "summary": "Build a bounded batch processor that preserves input order and shuts down every worker.",
+  "duration": "45–75 min",
+  "stack": [
+    "Go 1.25",
+    "Go race detector"
+  ],
+  "brief": "Build a bounded batch processor that preserves input order and shuts down every worker. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+  "objectives": [
+    "Practice goroutines and WaitGroup.",
+    "Practice bounded worker pools.",
+    "Practice context cancellation and the race detector."
+  ],
+  "reproduction": [
+    "Read README.md and inspect the exported API.",
+    "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+    "Fix behavior and add your own regression tests, then run Check."
+  ],
+  "hints": [
+    "Treat the documented input/output contract as the source of truth.",
+    "Use small tests to isolate one behavior before changing code."
+  ],
+  "services": [],
+  "entrypoint": [],
+  "port": 0,
+  "grader": "grade.mjs",
+  "gradeTimeoutSeconds": 180,
+  "explanation": "The reference assigns one output slot to each input index, bounds worker count, and publishes the first error with sync.Once. Context cancellation stops dispatch and reaches cooperative callbacks; WaitGroup joins every started worker before returning. Private checks use barriers and actual -race instrumentation, not sleep-based throughput guesses."
+}

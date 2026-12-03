@@ -1,0 +1,48 @@
+{
+  "id": "stale-price-cache",
+  "version": "1.0.0",
+  "title": "A price that will not change",
+  "domain": "Caching",
+  "difficulty": "Guided",
+  "scenario": "An editor receives the updated product price, but shoppers continue seeing the old value until the Redis TTL expires.",
+  "summary": "Follow a cache-aside read and repair freshness after an authoritative price mutation.",
+  "duration": "25–40 min",
+  "stack": [
+    "Node.js",
+    "HTTP",
+    "PostgreSQL 16",
+    "Redis 7",
+    "Docker"
+  ],
+  "brief": "The catalog uses PostgreSQL as its source of truth and Redis for repeat reads. Prime a product cache, update its price, and inspect the next response. After PATCH succeeds, the next GET must reflect the new price immediately; waiting for expiry or disabling caching is not an acceptable fix. Keep one SKU independent from another, preserve validation and missing-product behavior, and consider overlapping reads and writes in the single application process.",
+  "objectives": [
+    "Trace one product across HTTP, PostgreSQL and Redis.",
+    "Distinguish a successful database write from a fresh cached representation.",
+    "Maintain useful cache hits after mutations.",
+    "Preserve SKU isolation and invalid-input behavior."
+  ],
+  "reproduction": [
+    "GET /products/sku-one twice and inspect X-Cache.",
+    "PATCH /products/sku-one with {\"priceCents\":2150}.",
+    "GET /products/sku-one again and compare the response with the PATCH result.",
+    "Use the README node commands to compare the database row and Redis entry."
+  ],
+  "hints": [
+    "Record the value in each storage layer before and after the mutation.",
+    "A TTL controls the maximum age of a representation; it does not make a successful write visible immediately.",
+    "Trace all operations on the exact product cache key and decide how a committed write should affect it."
+  ],
+  "services": [
+    "postgres",
+    "redis"
+  ],
+  "entrypoint": [
+    "node",
+    "server.mjs"
+  ],
+  "port": 3000,
+  "grader": "grade.mjs",
+  "explanation": "The starter implements a cache-aside GET but writes only PostgreSQL during PATCH. Redis therefore keeps serving an older representation for up to 300 seconds. The reference solution serializes per-SKU operations within this single-process lab and deletes the exact SKU cache key after the authoritative write, before acknowledging it. Serialization also prevents an older in-flight cache fill from repopulating stale data after invalidation. A later GET reads PostgreSQL and rewarms the entry. Keys remain isolated by SKU, failed writes do not mutate the cache, and repeated reads still produce hits. A multi-process deployment would need a cross-process consistency design, such as versioned cache entries or a coordinated write-through strategy, rather than relying on a local queue. Checks prime the cache, change several prices including zero, verify immediate freshness and re-caching, and exercise validation.",
+  "runtime": "node",
+  "language": "JavaScript"
+}

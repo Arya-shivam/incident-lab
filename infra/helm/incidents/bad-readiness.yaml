@@ -1,0 +1,3 @@
+# Incident: the container runs, but the Deployment never becomes available.
+app:
+  readinessPath: /healthz
