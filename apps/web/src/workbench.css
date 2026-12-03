@@ -1,0 +1,61 @@
+.assistant-divider,
+.assistant-region { display: contents; }
+.workspace-menu { position: relative; z-index: 3; }
+.workspace-menu > summary {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  min-height: 32px;
+  border: 1px solid var(--control);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+}
+.workspace-menu > summary::-webkit-details-marker { display: none; }
+.workspace-menu > summary:hover,
+.workspace-menu[open] > summary { background: var(--raised); }
+.workspace-menu-items {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 172px;
+  padding: 4px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 22px #0005;
+}
+.workspace-menu-items button { justify-content: flex-start; border: 0; border-radius: 4px; }
+.incident-impact { color: var(--muted); margin: 0 0 14px; }
+.incident-impact strong { color: var(--text); margin-right: 4px; }
+.incident-explanation > .muted { margin-bottom: 0; }
+.retry-grade { margin-top: 12px; }
+.replay-evidence .section-heading h3 { font-size: 13px; margin: 0; }
+.replay-table { overflow-x: auto; }
+.replay-table table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.replay-table th, .replay-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+.replay-table thead th { font-size: 12px; font-weight: 400; color: var(--muted); }
+.replay-table th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+.replay-table small { display: block; color: var(--muted); }
+@media (min-width: 1201px) {
+  .workspace .workspace-title h1 { max-width: none; }
+  .assistant-hidden .workspace-panes { grid-template-columns: var(--brief-width) 5px minmax(0, 1fr); }
+  .assistant-hidden :is(.assistant-divider, .assistant-region) { display: none; }
+}
+@media (max-width: 1200px) {
+  .workspace :is(.assistant-divider, .assistant-toggle) { display: none; }
+  .workspace.region-terminal .investigation-center { display: flex; }
+  .workspace.region-terminal :is(.code-pane, .evidence-tabs),
+  .workspace .evidence-tabs [data-tab="terminal"] { display: none; }
+  .workspace.region-terminal .bottom-pane { height: auto; flex: 1; }
+  .workspace .region-tabs { overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  .workspace .workspace-actions { overflow: visible; flex-wrap: wrap; }
+  .workspace .workspace-actions button, .workspace .workspace-menu > summary { min-height: 44px; }
+  .workspace .workspace-menu > summary { width: 44px; }
+  .workspace .region-tabs { gap: 15px; }
+  .workspace .file-tree-file, .workspace .file-tree-folder summary { min-height: 44px; }
+  .replay-table :is(th, td) { padding-inline: 5px; }
+}

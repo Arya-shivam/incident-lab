@@ -1,0 +1,16 @@
+node_modules/
+apps/*/dist/
+.env
+.data/
+coverage/
+.taste-skill/
+*.log
+.vercel/
+.agents/
+.codex/
+.env.*
+!.env.example
+.thumbnails/
+.media/
+motion/**/.hyperframes/
+motion/renders/

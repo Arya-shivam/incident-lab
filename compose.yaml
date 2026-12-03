@@ -1,0 +1,49 @@
+name: incident-lab
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: incident
+      POSTGRES_PASSWORD: incident
+      POSTGRES_DB: incident
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["platform-db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U incident -d incident"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["platform-redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    profiles: ["app"]
+    image: incident-lab:local
+    build: .
+    ports: ["127.0.0.1:4310:4310", "127.0.0.1:${PREVIEW_PORT:-4311}:${PREVIEW_PORT:-4311}"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4310
+      PROJECT_ROOT: /app
+      DATABASE_URL: postgres://incident:incident@postgres:5432/incident
+      REDIS_URL: redis://redis:6379
+      DOCKER_HOST: unix:///var/run/docker.sock
+      PREVIEW_PORT: ${PREVIEW_PORT:-4311}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      KIND_NODE_IMAGE: ${KIND_NODE_IMAGE:-kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d}
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+volumes:
+  platform-db:
+  platform-redis:

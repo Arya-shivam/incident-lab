@@ -1,0 +1,29 @@
+{
+  "name": "incident-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @incident-lab/api\" \"npm run dev -w @incident-lab/web\"",
+    "build": "npm run build -w @incident-lab/web && npm run build -w @incident-lab/api",
+    "runtime:build": "docker build -t incident-lab-runtime:local runtime && docker build -f runtime/Go.Dockerfile -t incident-lab-go:local runtime && docker build -f runtime/Python.Dockerfile -t incident-lab-python:local runtime && docker build -f runtime/controller.Dockerfile -t incident-lab-controller:local runtime",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "account:create": "npm run account:create -w @incident-lab/api --",
+    "test": "npm run test -w @incident-lab/api",
+    "start": "npm run start -w @incident-lab/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "motion": "^14.14.0"
+  }
+}
