@@ -1,0 +1,69 @@
+{
+  "source": "https://www.tasteskill.dev/",
+  "captured": "2026-12-16, 1440x900 and 390x844",
+  "tokens": {
+    "spacing": { "scale": [6, 8, 14, 18, 24, 28, 44, 72, 144], "base_unit": 2 },
+    "typography": {
+      "families": ["Google Sans Flex", "Google Sans Code"],
+      "scale": [
+        { "role": "hero", "size": "84px", "weight": "600", "line_height": "1.02", "tracking": "-0.042em", "family": "Google Sans Flex" },
+        { "role": "section heading", "size": "44px", "weight": "600", "line_height": "1.08", "tracking": "-0.035em", "family": "Google Sans Flex" },
+        { "role": "card heading", "size": "32px", "weight": "600", "line_height": "1.14", "tracking": "-0.03em", "family": "Google Sans Flex" },
+        { "role": "question", "size": "17px", "weight": "600", "line_height": "1.35", "tracking": "-0.02em", "family": "Google Sans Flex" },
+        { "role": "body", "size": "16px to 17px", "weight": "400", "line_height": "1.55", "tracking": "-0.01em", "family": "Google Sans Flex" },
+        { "role": "command", "size": "14px", "weight": "500", "tracking": "-0.01em", "family": "Google Sans Code" }
+      ]
+    },
+    "colors": [
+      { "role": "page", "value": "#f8f4ee" },
+      { "role": "card", "value": "#ffffff" },
+      { "role": "recess", "value": "#f3eee7" },
+      { "role": "hairline", "value": "rgba(20, 10, 5, .06)" },
+      { "role": "text", "value": "#1a0e08" },
+      { "role": "text secondary", "value": "rgba(26, 14, 8, .62)" },
+      { "role": "night", "value": "#140a05" },
+      { "role": "accent", "value": "#ff5b14" },
+      { "role": "accent text", "value": "#c2410c" },
+      { "role": "flood", "value": "#e8500e" }
+    ],
+    "gradients": { "sunrise": "linear-gradient(#140a05 0%, #2a1309 20%, #7a2306 50%, #ff5b14 70%, #ff7a2e 78%, #ffc9a3 90%, #f8f4ee 100%)" },
+    "radius": ["11px", "13px", "16px", "20px", "24px", "28px", "999px"],
+    "motion": {
+      "ease_entrance": "cubic-bezier(.16, 1, .3, 1)",
+      "ease_hover": "cubic-bezier(.2, .8, .2, 1)",
+      "durations_ms": { "press": 90, "hover_in": 140, "hover_out": 200, "tab_chip": 520, "panel_wipe": 820, "entrance": 900, "headline_word": 950, "sunrise": 1400 },
+      "stagger_ms": { "headline_word": 42, "entrance": 70 }
+    },
+    "grid": { "max_widths": ["880px", "1080px", "1200px"], "gutter": "24px", "section_padding": "144px" }
+  },
+  "taste": [
+    {
+      "name": "The page is a sunrise",
+      "trigger": "When a technical product needs one image people remember",
+      "decision": "Chose one night-to-day gradient over a product illustration or photograph",
+      "reason": "Because it gives the page a time of day, so dark opening, light middle and dark close read as one story",
+      "evidence": ["seven gradient stops from #140a05 to #f8f4ee", "the footer repeats the sunrise"]
+    },
+    {
+      "name": "Colour is light, not paint",
+      "trigger": "When using a very strong accent",
+      "decision": "Chose orange in skies, glows and one full-screen flood over orange buttons and links",
+      "reason": "Because controls stay calm and readable while the page still feels hot",
+      "evidence": ["buttons are white or #1a0e08", "orange covers about 10% of sampled frames"]
+    },
+    {
+      "name": "Brown ink everywhere",
+      "trigger": "When choosing neutrals beside a warm accent",
+      "decision": "Chose one brown-black at several opacities over a grey scale",
+      "reason": "Because borders, text and shadows then share the temperature of the sunrise",
+      "evidence": ["text #1a0e08 and 62% of it", "rings #140a05 at 5 to 6%", "brown-tinted shadows"]
+    },
+    {
+      "name": "Show it working, then say little",
+      "trigger": "When explaining what a tool does",
+      "decision": "Chose a large frame with switchable examples over a feature list",
+      "reason": "Because a visitor judges the output before reading any claim",
+      "evidence": ["the tilting frame sits directly under the headline", "story cards split 1.14 to 1 in favour of the picture"]
+    }
+  ]
+}

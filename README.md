@@ -243,9 +243,9 @@ Before publishing, run `node scripts/package-source.mjs` from the project root w
 
 Deploy **only `site/`** to Vercel, Netlify, or another static host. Use that directory as the site root; no build command or API keys are needed. Visitors can read the example, download the archive, and start the app on their own machine. The local workbench link does not open a hosted runner.
 
-To preview the landing page after `npm ci`, run `npx --no-install vite site --host 127.0.0.1 --port 4177`. To open the editable silent launch sequence, run `npm --prefix motion run dev -- --background`. The page and sequence use cropped Incident Lab workbench screenshots; the bundled Public Sans font is [OFL-licensed](site/assets/public-sans-OFL.txt).
+To preview the landing page after `npm ci`, run `npx --no-install vite site --host 127.0.0.1 --port 4177`. To open the editable silent launch sequence, run `npm --prefix motion run dev -- --background`. The sequence uses cropped Incident Lab workbench screenshots. The page's bundled Google Sans Flex and Google Sans Code fonts are [OFL-licensed](site/assets/fonts-OFL.txt).
 
-The incident walkthrough transitions use a local Motion Mini bundle. After updating `motion`, refresh it from the repo root with `npx --no-install esbuild node_modules/motion/dist/es/mini.mjs --bundle --format=esm --minify --outfile=site/assets/motion-mini.mjs`. Visitors do not need npm or the Motion AI Kit.
+The page is plain HTML, CSS and JavaScript with no dependencies. `site/trace-data.mjs` holds one recorded replay of the checkout lab before and after its reference fix. If you record a new run, update the matching figures in `site/index.html`. The visual direction and its source are in [docs/design](docs/design/tasteskill.dev.md), with live samples in [taste/tasteskill](taste/tasteskill/index.html).
 
 ## Security and operating limits
 

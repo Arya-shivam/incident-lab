@@ -3,242 +3,333 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Practice debugging with focused labs and simulated on-call incidents. Run real code locally, follow the evidence, and verify your fix in a fresh environment.">
-  <meta name="theme-color" content="#0e1415">
-  <title>Incident Lab — Debugging practice for technical interviews</title>
+  <title>Incident Lab: debugging practice for technical interviews</title>
+  <meta name="description" content="Fourteen deliberately broken repos that run on your own machine. Reproduce the failure, find the cause, and prove your fix in a fresh environment.">
+  <meta name="theme-color" content="#140a05">
+  <link rel="canonical" href="https://incident-lab-orpin.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Incident Lab: debugging practice for technical interviews">
+  <meta property="og:description" content="Fourteen deliberately broken repos that run on your own machine. Reproduce the failure, find the cause, and prove your fix.">
+  <meta property="og:url" content="https://incident-lab-orpin.vercel.app/">
+  <meta property="og:image" content="https://incident-lab-orpin.vercel.app/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./landing.mjs"></script>
-  <script type="module" src="./hero-shader.mjs"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar frame" id="top">
-    <a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">Incident Lab</a>
-    <nav aria-label="Main navigation">
-      <a href="#incident">Walkthrough</a>
-      <a href="#workbench">Labs</a>
-      <a href="#setup">Install</a>
-      <a href="https://github.com/Arya-shivam/incident-lab/issues/new?title=Collaborator%20request&amp;body=%3C%21--%20This%20issue%20is%20public.%20Do%20not%20include%20private%20details.%20The%20maintainer%20will%20review%20your%20request.%20--%3E%0A%0A%23%23%20What%20would%20you%20like%20to%20contribute%3F%0A%0A%23%23%20Relevant%20work%20or%20pull%20requests%20%28optional%29" title="Request collaborator access in a public GitHub issue">Collaborate</a>
-      <a class="github-link" href="https://github.com/Arya-shivam/incident-lab" aria-label="GitHub repository">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
-        <span>GitHub</span>
-      </a>
+
+  <header class="nav">
+    <a class="nav-logo" href="#top"><svg class="mark" viewBox="0 0 28 28" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8V4h18v20H5v-4"/><path class="pulse" d="M2 14h6l3-6 5 12 3-6h7"/></svg>Incident Lab</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#labs">Labs</a>
+      <a href="#how">How it works</a>
+      <a href="#incident">Incident</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="nav-end">
+      <a class="nav-gh" href="https://github.com/Arya-shivam/incident-lab"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span></a>
+      <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu" hidden><span></span></button>
+    </div>
+    <nav class="nav-panel" id="nav-panel" aria-label="Menu" inert>
+      <a href="#labs">Labs</a>
+      <a href="#how">How it works</a>
+      <a href="#incident">Incident</a>
+      <a href="#install">Install</a>
+      <a href="#questions">Questions</a>
     </nav>
   </header>
+
   <main id="main" tabindex="-1">
+
     <section class="hero" aria-labelledby="hero-title">
-      <canvas class="hero-shader" aria-hidden="true"></canvas>
-      <div class="frame hero-layout">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span>AI coding is great.</span> <span>Until the onsite interview.</span></h1>
-        <p>Practice real bugs in deliberately broken repos. Reproduce the failure, figure out where the system disagrees, and prove your fix.</p>
-        <div class="hero-actions">
-          <a href="#backend-bug" class="action">Explore a backend bug <span aria-hidden="true">↘</span></a>
-          <a href="#setup" class="text-link">Install Incident Lab</a>
-        </div>
-      </div>
-      <figure class="price-story" aria-labelledby="price-title">
-        <figcaption id="price-title">You changed the price.<br>Shoppers still see the old one.</figcaption>
-        <dl class="price-pair">
-          <div class="price-slip">
-            <dt>Saved by the editor</dt>
-            <dd class="price-amount price-new">$21.50</dd>
-            <dd class="price-context">Previously <del>$19.99</del></dd>
+      <div class="hero-top" data-dark>
+        <div class="hero-glow" aria-hidden="true"><i class="sun"><i></i></i></div>
+        <div class="hero-copy">
+          <a class="hero-pill" href="#incident"><span class="dot" aria-hidden="true"></span><span><b>3 AM incident</b> checkout is timing out</span><svg class="arrow" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <h1 id="hero-title"><span class="line">AI coding is great.</span> <span class="line">Until the onsite interview.</span></h1>
+          <p>Practice debugging in fourteen broken repos that run on your own machine. Reproduce the failure, find the cause, and prove your fix in a fresh environment.</p>
+          <div class="hero-actions">
+            <button type="button" class="install" data-copy="git clone https://github.com/Arya-shivam/incident-lab" aria-label="Copy: git clone https://github.com/Arya-shivam/incident-lab"><code><span class="p" aria-hidden="true">$</span>git clone https://github.com/Arya-shivam/incident-lab</code><span class="install-copy" aria-hidden="true"><svg class="is-copy" viewBox="0 0 16 16" stroke-width="1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 2.9H4.7a1.8 1.8 0 0 0-1.8 1.8v5.8"/></svg><svg class="is-check" viewBox="0 0 16 16" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span class="sr" role="status"></span></button>
+            <a class="btn btn-light" href="#labs">See the labs <svg class="arrow" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
-          <div class="price-slip price-slip-stale">
-            <dt>Shown to shoppers</dt>
-            <dd class="price-amount">$19.99</dd>
-            <dd class="price-context">On the next request</dd>
+        </div>
+      </div>
+
+      <div class="work" data-tabs>
+        <div class="tabs glass" aria-label="Bugs you can try here" hidden>
+          <button class="tab" type="button" id="bug-price" aria-controls="shot-price">Old price</button>
+          <button class="tab" type="button" id="bug-search" aria-controls="shot-search">Late search</button>
+          <button class="tab" type="button" id="bug-cluster" aria-controls="shot-cluster">Lost service</button>
+          <button class="tab" type="button" id="bug-query" aria-controls="shot-query">Slow query</button>
+        </div>
+        <div class="work-scene">
+          <div class="work-frame">
+            <div class="work-stage">
+
+              <article class="shot price" id="shot-price">
+                <header class="shot-bar"><span>A price that will not change</span><span class="shot-keys" hidden><button type="button" data-req="get">GET price</button><button type="button" data-req="patch">PATCH to $21.50</button><button type="button" data-req="reset">Start over</button></span></header>
+                <h2>The new price <br>never shows up</h2>
+                <svg class="map" viewBox="0 0 560 250" role="img" aria-label="The shopper asks the price API. Redis holds $19.99 while PostgreSQL holds $21.50, and the shopper is shown $19.99.">
+                  <g class="wires"><path d="M150 125H222"/><path d="M318 110C360 110 352 52 396 52"/><path d="M318 140C360 140 352 198 396 198"/></g>
+                  <g class="node" data-node="shopper"><rect x="2" y="78" width="148" height="94" rx="14"/><text class="lab" x="20" y="106">Shopper sees</text><text class="val" x="20" y="148">$19.99</text></g>
+                  <g class="node api"><rect x="222" y="93" width="96" height="64" rx="32"/><text class="lab mid" x="270" y="130">Price API</text></g>
+                  <g class="node" data-node="cache"><rect x="396" y="5" width="160" height="94" rx="14"/><text class="lab" x="414" y="33">Redis</text><text class="val" x="414" y="75">$19.99</text></g>
+                  <g class="node" data-node="db"><rect x="396" y="151" width="160" height="94" rx="14"/><text class="lab" x="414" y="179">PostgreSQL</text><text class="val" x="414" y="221">$21.50</text></g>
+                  <circle class="packet" r="6"/>
+                </svg>
+                <ol class="price-log" aria-live="polite">
+                  <li><span>GET /products/sku-one</span><span>200</span><span>$19.99</span></li>
+                  <li><span>PATCH /products/sku-one</span><span>200</span><span>$21.50</span></li>
+                  <li class="bad"><span>GET /products/sku-one</span><span>200</span><span>$19.99</span></li>
+                </ol>
+              </article>
+
+              <article class="shot search" id="shot-search">
+                <header class="shot-bar"><span>Search results from the past</span><span class="shot-keys" hidden><button type="button" data-race>Reproduce race</button></span></header>
+                <div class="search-grid">
+                  <div class="search-main">
+                    <h2>Knowledge search</h2>
+                    <p class="field"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3 3"/></svg><span data-query>node</span><i class="caret"></i></p>
+                    <p class="search-status" data-search-status><b class="hot">8 results for “n”</b></p>
+                    <ul class="results" data-results><li>Node HTTP service handbook<span>Backend</span></li><li>Incident notebook<span>Operations</span></li><li>Network debugging checklist<span>Operations</span></li><li>Postgres query planning<span>Database</span></li><li>Redis cache invalidation<span>Caching</span></li></ul>
+                  </div>
+                  <div class="search-side">
+                    <h3>Requests</h3>
+                    <p class="lane"><code>q=n</code><span><i data-lane="slow"></i></span><b>650 ms</b></p>
+                    <p class="lane"><code>q=node</code><span><i data-lane="fast"></i></span><b>80 ms</b></p>
+                    <p class="say">The first request lands last, and the page believes it.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="shot cluster" id="shot-cluster">
+                <header class="shot-bar"><span>Pods ready, Service unreachable</span><span class="shot-keys" hidden><button type="button" data-ask="pod">Ask the pod</button><button type="button" data-ask="service">Ask the Service</button></span></header>
+                <h2>Everything is green <br>and nothing answers</h2>
+                <div class="hops" aria-hidden="true"><span class="hop">Client<small>in the cluster</small></span><i class="wire"><b></b></i><span class="hop" data-hop="service">Service<small>port 8080</small></span><i class="wire"><b></b></i><span class="hop" data-hop="pod">Pod<small class="good">Ready</small></span></div>
+                <div class="cluster-log" aria-live="polite"><p>GET http://practice:8080/</p><p class="hot">No answer after 3 seconds</p></div>
+              </article>
+
+              <article class="shot query" id="shot-query">
+                <header class="shot-bar"><span>Twenty orders, a table of work</span><span class="shot-keys" hidden><button type="button" data-scan>Run the query</button></span></header>
+                <div class="query-grid">
+                  <div>
+                    <h2>One page of orders reads every row</h2>
+                    <p>Each pixel is one order. The bright ones belong to customer 42.</p>
+                    <dl><div><dt>Rows read</dt><dd data-read>120,000</dd></div><div><dt>Rows returned</dt><dd data-returned>20</dd></div></dl>
+                  </div>
+                  <canvas class="rows" width="480" height="250" role="img" aria-label="A map of 120,000 rows. The query reads all of them to return 20."></canvas>
+                </div>
+              </article>
+
+            </div>
           </div>
-        </dl>
-        <p class="price-note">Same product. Two answers.</p>
-      </figure>
-      </div>
-    </section>
-
-    <section id="backend-bug" class="backend-bug" aria-labelledby="bug-title">
-      <div class="frame">
-        <div class="section-head">
-          <h2 id="bug-title" data-reveal>A price that won’t change.</h2>
-          <p data-reveal>The API accepts the new price. Your next read still returns the old one. Explore the case here, then install Incident Lab to reproduce and fix it in a real repo.</p>
         </div>
-        <div class="workflow">
-          <p data-reveal><strong>Reproduce.</strong> Read the price, update it, then run the same read again.</p>
-          <p data-reveal><strong>Investigate.</strong> Follow the response through the code. Find where it diverges from the saved value.</p>
-          <p data-reveal><strong>Prove the fix.</strong> The next read must show the new price. Repeat reads still need to hit the cache.</p>
-        </div>
-        <div class="hero-actions" data-reveal>
-          <a class="action" href="#setup">Install to solve this bug <span aria-hidden="true">↘</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-file" id="incident" aria-labelledby="case-title">
-      <div class="frame">
-        <div class="section-head">
-          <h2 id="case-title" data-reveal>Follow a 3 AM incident.</h2>
-          <p data-reveal>For a bigger challenge, follow a failure across the stack. This recorded run starts with timeouts after a traffic burst.</p>
-        </div>
-        <nav class="system-layers" aria-label="Inspect production system layers">
-          <a href="#trace-browser" data-trace>Browser</a>
-          <a href="#trace-api" data-trace>Node.js API</a>
-          <a href="#trace-db" data-trace>PostgreSQL</a>
-        </nav>
-
-      <section class="console" aria-labelledby="incident-title" data-tabs>
-        <header class="console-top">
-          <p id="incident-title">The release incident</p>
-          <span class="console-mode">Recorded walkthrough</span>
-        </header>
-        <div class="tablist" hidden aria-label="Incident investigation steps">
-          <button type="button" id="step-alert" aria-controls="view-alert" data-stage="alert">Alert</button>
-          <button type="button" id="step-replay" aria-controls="view-replay" data-stage="replay">Replay</button>
-          <button type="button" id="step-trace" aria-controls="view-trace" data-stage="trace">Trace</button>
-          <button type="button" id="step-verify" aria-controls="view-verify" data-stage="verify">Verify</button>
-        </div>
-        <div class="case-progress" aria-hidden="true"></div>
-        <div class="console-bed">
-          <article class="case-view" id="view-alert">
-            <div class="case-copy">
-              <h3>Requests are timing out.</h3>
-              <p>A SEV-2 alert follows the release. Some users submit again because they never see a confirmation.</p>
-            </div>
-            <figure class="case-art callout">
-              <img src="./assets/replay-before.webp" width="482" height="78" alt="Recorded baseline: 35 of 60 succeeded, 25 timed out, 95 retries, p95 latency 595 milliseconds" loading="lazy">
-              <figcaption>Restore reliable confirmations without creating duplicate orders or changing prices.</figcaption>
-            </figure>
-            <button class="case-next" type="button" data-go="step-replay" hidden>Replay the failure <span aria-hidden="true">→</span></button>
-          </article>
-          <article class="case-view" id="view-replay">
-            <div class="case-copy">
-              <h3>Recreate the rush.</h3>
-              <p>Run the lab’s replay in the terminal. It sends two bursts of 30 order attempts and records the client-visible outcomes.</p>
-            </div>
-            <div class="case-art command-art" data-ui>
-              <pre><code><span aria-hidden="true">$ </span>node replay.mjs</code></pre>
-              <dl class="readout"><div><dt>Confirmed</dt><dd>35 / 60</dd></div><div><dt>Timed out</dt><dd class="failure">25</dd></div><div><dt>Retries</dt><dd>95</dd></div></dl>
-            </div>
-            <button class="case-next" type="button" data-go="step-trace" hidden>Trace a request <span aria-hidden="true">→</span></button>
-          </article>
-          <article class="case-view" id="view-trace">
-            <div class="case-copy">
-              <h3>Follow one request.</h3>
-              <p>Match a request ID in the container logs to see what the service did after the browser stopped waiting.</p>
-            </div>
-            <div class="case-art trace-art" data-ui>
-              <details id="trace-browser" name="request-layer" open>
-                <summary>Browser</summary>
-                <p>The recorded run shows 25 client-visible timeouts. A timed-out request doesn’t tell you whether PostgreSQL committed the write.</p>
-              </details>
-              <details id="trace-api" name="request-layer">
-                <summary>Node.js API</summary>
-                <p>Match a replay’s request ID in Container logs. Did the service finish after the browser stopped waiting?</p>
-              </details>
-              <details id="trace-db" name="request-layer">
-                <summary>PostgreSQL</summary>
-                <p>Inspect the pricing query’s execution plan. How much data does the database read to return a single price?</p>
-              </details>
-            </div>
-            <button class="case-next" type="button" data-go="step-verify" hidden>Compare both runs <span aria-hidden="true">→</span></button>
-          </article>
-          <article class="case-view" id="view-verify">
-            <div class="case-copy">
-              <h3>Run the same test.</h3>
-              <p>Replay the same workload after your change. Then submit your saved files so Incident Lab can check the fix in a fresh environment.</p>
-            </div>
-            <div class="case-art compare-art" data-ui>
-              <table>
-                <caption>Recorded replay results</caption>
-                <thead><tr><th scope="col">Run</th><th scope="col">Confirmed</th><th scope="col">Timed out</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Broken starter</th><td>35 / 60</td><td class="failure">25</td></tr>
-                  <tr><th scope="row">After the fix</th><td>60 / 60</td><td class="success">0</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <a class="case-next" href="#setup">Run the full lab <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-        <p class="console-foot">This walkthrough shows a recorded run. The live lab runs on your machine.</p>
-      </section>
-      <a class="incident-film-link" href="./assets/production-demo.mp4">Watch the 15-second incident film</a>
       </div>
     </section>
 
-    <section id="workbench" class="workbench" aria-labelledby="workbench-title">
-      <div class="frame">
-        <div class="section-head">
-          <h2 id="workbench-title" data-reveal>Two ways to practice.</h2>
-          <p data-reveal>Pick a challenge and Incident Lab starts the broken app and its dependencies. You do the investigating, editing, and testing.</p>
-        </div>
-        <div class="practice-grid">
-          <article class="practice">
-            <h3 data-reveal>Domain Labs</h3>
-            <p data-reveal>Focus on one skill: fix an API, investigate a database bug, or get a Kubernetes service reachable. Some labs build on each other, like the Go track.</p>
-            <figure data-reveal>
-              <img src="./assets/bookings-catalog.webp" alt="Merge overlapping bookings in the Domain Labs catalog, with a language selector" width="1100" height="330" loading="lazy">
-              <figcaption>Fix the same bookings API in JavaScript, Go, or Python.</figcaption>
-            </figure>
-          </article>
-          <article class="practice">
-            <h3 data-reveal>3 AM Incidents</h3>
-            <p data-reveal>Start with an alert and customer impact. Trace symptoms across the system, then prove that your change fixes the problem without breaking the rules.</p>
-            <figure data-reveal>
-              <img src="./assets/replay-after.webp" alt="Recorded results after the repair: all 60 succeeded with no timeouts or retries" width="482" height="78" loading="lazy">
-              <figcaption>Replay the same traffic to verify that the failure is gone.</figcaption>
-            </figure>
-          </article>
-        </div>
-        <div class="workflow" aria-label="What is in a workspace">
-          <p data-reveal><strong>Reproduce.</strong> Use the brief, terminal, and logs to test what you think is happening.</p>
-          <p data-reveal><strong>Repair.</strong> Edit the files yourself. The optional AI assistant can read files and logs, but can’t edit or run commands.</p>
-          <p data-reveal><strong>Verify.</strong> Submit your saved files, review the diff, and reveal the diagnosis when you’re ready.</p>
-        </div>
-        <figure class="cluster">
-          <img data-reveal src="./assets/cluster-lab.webp" alt="Kubernetes lab: Pods ready, Service unreachable" width="734" height="234" loading="lazy">
-          <figcaption data-reveal>Use <code>kubectl</code> and Helm in a disposable local cluster. Submit the chart to verify it in a fresh one.</figcaption>
-        </figure>
+    <section class="labs" id="labs" aria-labelledby="labs-title">
+      <div class="wrap-xl">
+        <h2 class="caption" id="labs-title" data-enter>Fourteen labs, each broken a different way</h2>
+        <ul class="cells board">
+          <li class="lead"><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/checkout-timeout/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34V22a14 14 0 0 1 28 0v12l4 4H6zM20 42h8"/><circle class="f" cx="37" cy="11" r="4.5"/></svg></span><span class="lab-text"><strong>Checkout is timing out after tonight’s release</strong><span>An alert, a storefront and a traffic burst. The catalog won’t tell you which layer failed.</span><small>SEV-2 incident · 45–60 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li class="lead"><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/stale-price-cache/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h22l14 14-18 18L6 24z"/><circle class="f" cx="16" cy="19" r="3.5"/></svg></span><span class="lab-text"><strong>A price that will not change</strong><span>The update succeeds and the next read still returns the old price.</span><small>Node.js, Redis · 25–40 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/normalize-intervals/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h18M4 24h14M30 24h14M4 34h40"/><path class="s" d="M14 14h22"/></svg></span><span class="lab-text"><strong>Merge overlapping bookings</strong><span>Turn a messy batch of bookings into sorted ranges. Don’t join two that only touch.</span><small>JavaScript, Go or Python · 20–30 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/go-functions-errors/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h12M31 14h12M31 34h12M17 24l14-10"/><path class="s" d="M17 24l14 10"/><circle cx="17" cy="24" r="3"/></svg></span><span class="lab-text"><strong>Functions that explain failure</strong><span>Build a shipping quote that returns accurate prices and errors a caller can use.</span><small>Go · 25–40 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/go-testing-edges/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40h38M5 40V8M10 34l8-8 7 4 8-14"/><circle class="f" cx="39" cy="35" r="3.5"/></svg></span><span class="lab-text"><strong>Tests beyond the happy path</strong><span>The examples pass. Negative, empty and invalid readings don’t.</span><small>Go · 25–40 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/kubernetes-service-routing/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="30" y="5" width="13" height="10"/><rect x="30" y="19" width="13" height="10"/><rect x="30" y="33" width="13" height="10"/><path d="M5 24h9"/><path class="s" d="M19 19l8 10M27 19l-8 10"/></svg></span><span class="lab-text"><strong>Pods ready, Service unreachable</strong><span>Your own disposable cluster looks healthy. Nothing can reach it.</span><small>Kubernetes, Helm · 25–40 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/broken-readiness/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h9l4-10 7 20 4-10h4"/><circle class="s" cx="40" cy="24" r="4.5"/></svg></span><span class="lab-text"><strong>Alive, but not ready</strong><span>The container runs and the probe disagrees. Trace it from Docker to the Helm chart.</span><small>Node.js, Kubernetes · 30–45 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/stale-search-results/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/><path class="s" d="M20 12v8l-6 4"/></svg></span><span class="lab-text"><strong>Search results from the past</strong><span>A slow response lands last and replaces what the user asked for.</span><small>JavaScript, DOM · 30–45 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/duplicate-webhook/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="28" height="19" rx="2"/><path d="M5 16h28"/><path class="s" d="M15 28v9h28V18H33"/></svg></span><span class="lab-text"><strong>The payment that landed twice</strong><span>Make webhook delivery safe to repeat without losing a distinct event.</span><small>Node.js, PostgreSQL · 35–50 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/slow-order-query/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v36H6zM6 15h36M6 24h36M6 33h36M18 6v36"/><path class="fp" d="M18 15h24v9H18z"/></svg></span><span class="lab-text"><strong>Twenty orders, a table of work</strong><span>One page of results reads far more than it needs. Use the query plan to see why.</span><small>PostgreSQL, SQL · 40–60 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/go-http-endpoint/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 8c-8 0-3 14-11 16 8 2 3 16 11 16M31 8c8 0 3 14 11 16-8 2-3 16-11 16"/><circle class="f" cx="24" cy="24" r="3.5"/></svg></span><span class="lab-text"><strong>Serve a real HTTP contract</strong><span>Turn a small notes service into an API that behaves the same way every time.</span><small>Go · 45–75 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/go-postgres-transactions/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="16" width="14" height="16"/><rect x="30" y="16" width="14" height="16"/><path d="M11 16V8h26v5"/><path class="s" d="M37 32v8H11v-5M22 37l-4 3 4 3"/></svg></span><span class="lab-text"><strong>Move money atomically</strong><span>The second update fails. The first one already took the money.</span><small>Go, PostgreSQL · 45–75 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/go-concurrency-race/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 10h14l10 14H5M5 38h14l10-14M29 24h14"/><circle class="f" cx="29" cy="24" r="3.5"/></svg></span><span class="lab-text"><strong>Concurrency without lost results</strong><span>A bounded batch processor that keeps input order and stops every worker.</span><small>Go, race detector · 45–75 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><a href="https://github.com/Arya-shivam/incident-lab/tree/main/labs/go-operations-helm/starter"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 9v20l-17 9-17-9V14zM7 14l17 9 17-9"/><path class="s" d="M24 23v20"/></svg></span><span class="lab-text"><strong>Operate and package a Go service</strong><span>Drain traffic that’s still in flight, then ship a Helm chart that matches.</span><small>Go, Helm · 45–75 min</small></span><svg class="up" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+        </ul>
+        <p class="board-tab"><span>Know a bug worth practicing?</span> <a href="https://github.com/Arya-shivam/incident-lab/issues/new?title=Lab%20idea&amp;body=%3C%21--%20This%20issue%20is%20public.%20Do%20not%20include%20private%20details.%20--%3E%0A%0AWhat%20breaks%2C%20and%20what%20does%20the%20learner%20see%3F">Suggest a lab</a></p>
       </div>
     </section>
 
-    <section id="setup" class="setup" aria-labelledby="setup-title">
-      <div class="frame setup-layout">
-        <div>
-          <h2 id="setup-title" data-reveal>Install Incident Lab.</h2>
-          <p data-reveal>Labs run on your computer. Install <a href="https://nodejs.org/en/download">Node.js 22+</a> and start <a href="https://docs.docker.com/get-started/get-docker/">Docker with Compose</a> in Linux-container mode.</p>
-          <a class="action source-download" href="./downloads/incident-lab.tar" download>Download source <span aria-hidden="true">↓</span></a>
-          <p data-reveal>Extract the archive, open a terminal in the extracted project folder, and run a command below. No separate npm install is needed.</p>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="section-head" data-enter><h2 id="how-title">How a lab works</h2></div>
+      <div class="wrap-wide feats">
+
+        <article class="feature peach" data-story data-enter>
+          <div class="art"><div class="fx" aria-hidden="true"><i class="fx-bg"></i><i class="fx-glow"></i><i class="fx-ring"></i><i class="fx-ring two"></i><i class="fx-line t"></i><i class="fx-line b"></i><i class="fx-line l"></i><i class="fx-line r"></i><i class="fx-mark m1"></i><i class="fx-mark m2"></i><i class="fx-mark m3"></i><i class="fx-mark m4"></i></div><div class="float" aria-hidden="true"><i class="sheet s2"></i><i class="sheet s1"></i><div class="frag">
+            <div class="frag-bar"><span>Your machine</span><code>Docker</code></div>
+            <div class="frag-cmd"><span data-type>node scripts/lab.mjs</span><i class="caret"></i></div>
+            <div class="frag-body">
+              <div class="row" data-step><span class="thumb"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span><b>Price API</b><small>Node.js</small></span><span class="swap"><em class="chip warm">Starting</em><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Ready</em></span></div>
+              <div class="row" data-step><span class="thumb"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><span><b>PostgreSQL</b><small>Holds the new price</small></span><span class="swap"><em class="chip warm">Starting</em><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Ready</em></span></div>
+              <div class="row" data-step><span class="thumb"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-11h-6z"/></svg></span><span><b>Redis</b><small>Holds the old one</small></span><span class="swap"><em class="chip warm">Starting</em><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Ready</em></span></div>
+            </div>
+            <div class="frag-foot"><span class="okay" data-step><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Workspace open</span><span>127.0.0.1:4310</span></div>
+          </div></div></div>
+          <div class="feature-copy"><h3>Real services</h3><p>Every lab runs in real containers on your machine. The ones that need PostgreSQL, Redis or Kubernetes get the real thing.</p></div>
+        </article>
+
+        <article class="feature dark flip" data-story data-enter>
+          <div class="art"><div class="fx" aria-hidden="true"><i class="fx-bg"></i><i class="fx-glow"></i><i class="fx-ring"></i><i class="fx-ring two"></i><i class="fx-line t"></i><i class="fx-line b"></i><i class="fx-line l"></i><i class="fx-line r"></i><i class="fx-mark m1"></i><i class="fx-mark m2"></i><i class="fx-mark m3"></i><i class="fx-mark m4"></i></div><div class="float" aria-hidden="true"><i class="sheet s2"></i><i class="sheet s1"></i><div class="frag">
+            <div class="frag-bar"><span>Replay evidence</span><code>replay.mjs</code></div>
+            <div class="stats"><div><small>Confirmed</small><b data-count>27</b><span>of 60</span></div><div><small>Timeouts</small><b class="hot" data-count>33</b><span>of 60</span></div><div><small>Retries</small><b data-count>97</b><span>extra sends</span></div></div>
+            <div class="chart"><small>Checkouts by how long they took</small>
+              <div class="bars"><i style="--h:0"></i><i style="--h:.16"></i><i style="--h:.03"></i><i style="--h:.26"></i><i style="--h:.13"></i><i class="on" style="--h:1"><b>38 checkouts</b></i></div>
+              <div class="ticks"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500 ms</span></div>
+            </div>
+          </div></div></div>
+          <div class="feature-copy"><h3>Reproduce it first</h3><p>You start by making the failure happen on demand. Replays, container logs and a real terminal give you evidence before you change a line.</p></div>
+        </article>
+
+        <article class="feature dawn" data-story data-enter>
+          <div class="art"><div class="fx" aria-hidden="true"><i class="fx-bg"></i><i class="fx-glow"></i><i class="fx-ring"></i><i class="fx-ring two"></i><i class="fx-line t"></i><i class="fx-line b"></i><i class="fx-line l"></i><i class="fx-line r"></i><i class="fx-mark m1"></i><i class="fx-mark m2"></i><i class="fx-mark m3"></i><i class="fx-mark m4"></i></div><div class="float" aria-hidden="true"><i class="sheet s2"></i><i class="sheet s1"></i><div class="frag">
+            <div class="frag-bar"><span>Investigation assistant</span><em class="chip">Read only</em></div>
+            <div class="chat">
+              <p class="me" data-step>Why would a shopper see a timeout if the order went through?</p>
+              <p class="tool" data-step><code>search_code</code>AbortSignal.timeout</p>
+              <p class="tool" data-step><code>read_file</code>checkout-client.mjs</p>
+              <p class="ai" data-step>The browser stops waiting after 180 ms, set in <code>checkout-client.mjs:1</code>. What does the server do after that?</p>
+            </div>
+            <div class="frag-foot"><span>Edit files</span><b class="no">No tool for it</b></div>
+          </div></div></div>
+          <div class="feature-copy"><h3>Hints, never edits</h3><p>The optional assistant reads your saved code and logs. It can’t change a file, run a command or see the hidden checks, so the fix stays yours.</p></div>
+        </article>
+
+        <article class="feature dark flip" data-story data-enter>
+          <div class="art"><div class="fx" aria-hidden="true"><i class="fx-bg"></i><i class="fx-glow"></i><i class="fx-ring"></i><i class="fx-ring two"></i><i class="fx-line t"></i><i class="fx-line b"></i><i class="fx-line l"></i><i class="fx-line r"></i><i class="fx-mark m1"></i><i class="fx-mark m2"></i><i class="fx-mark m3"></i><i class="fx-mark m4"></i></div><div class="float" aria-hidden="true"><i class="sheet s2"></i><i class="sheet s1"></i><div class="frag">
+            <div class="frag-bar"><span>Submission review</span><code>price lab</code></div>
+            <div class="frag-body">
+              <div class="row two"><b>Initial price is correct</b><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Pass</em></div>
+              <div class="row two"><b>Repeated reads hit the cache</b><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Pass</em></div>
+              <div class="row two"><b>Price update is accepted</b><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Pass</em></div>
+              <div class="row two" data-step><b>Next read shows the new price</b><span class="swap"><em class="chip warm">Fail</em><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Pass</em></span></div>
+              <div class="row two" data-step><b>Other products are untouched</b><span class="swap"><em class="chip">Not reached</em><em class="chip ok"><svg viewBox="0 0 16 16" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Pass</em></span></div>
+            </div>
+            <div class="frag-foot" data-step><span class="swap left"><b>Submission 1</b><b>Submission 2</b></span><span class="swap"><b class="no">Needs work</b><b class="okay">Passed</b></span></div>
+          </div></div></div>
+          <div class="feature-copy"><h3>Graded on a clean copy</h3><p>Submitting rebuilds the service from your saved files with fresh data, then runs the hidden checks. After that you can reveal the debrief.</p></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="incident" aria-labelledby="incident-title">
+      <div class="section-head" data-enter><h2 id="incident-title">Sixty checkouts, two releases</h2><p>Recorded from the 3 AM lab, before and after the fix</p></div>
+      <div class="wrap-wide">
+        <div class="alert" data-enter><h3><span class="dot" aria-hidden="true"></span>SEV-2 alert</h3><p>Customers are seeing checkout time out after tonight’s release. Shoppers can’t tell whether their order went through, and some are submitting again. Restore confirmations without creating duplicate orders or changing what anyone pays.</p></div>
+        <div class="fork" aria-hidden="true"></div>
+        <div class="builds">
+          <figure class="build" data-enter>
+            <figcaption>Broken release</figcaption>
+            <div class="screen" data-trace="broken"><p class="trace-read" role="status"><b class="hot">33 of 60 timed out</b> <span>97 extra sends</span></p><svg class="trace-plot" viewBox="0 0 640 384" aria-hidden="true" focusable="false"></svg><p class="trace-axis" aria-hidden="true"><span>0</span><span>300</span><span>600</span><span>900</span><span>1,200 ms</span></p><button type="button" class="play" aria-label="Replay the broken release" hidden><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.7.7 0 0 0 1.1.6l7-4.8a.7.7 0 0 0 0-1.2l-7-4.8a.7.7 0 0 0-1.1.6z"/></svg></button></div>
+          </figure>
+          <figure class="build with" data-enter>
+            <figcaption>After the fix</figcaption>
+            <div class="screen" data-trace="fixed"><p class="trace-read" role="status"><b class="good">All 60 confirmed</b> <span>no extra sends</span></p><svg class="trace-plot" viewBox="0 0 640 384" aria-hidden="true" focusable="false"></svg><p class="trace-axis" aria-hidden="true"><span>0</span><span>300</span><span>600</span><span>900</span><span>1,200 ms</span></p><button type="button" class="play" aria-label="Replay the fixed release" hidden><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.7.7 0 0 0 1.1.6l7-4.8a.7.7 0 0 0 0-1.2l-7-4.8a.7.7 0 0 0-1.1.6z"/></svg></button></div>
+          </figure>
         </div>
-        <div class="setup-command" data-tabs data-reveal>
-          <div class="tablist" hidden aria-label="Choose which lab runtimes to build">
-            <button type="button" id="setup-core" aria-controls="command-core">Core labs</button>
-            <button type="button" id="setup-all" aria-controls="command-all">All runtimes</button>
+        <p class="under" data-enter>Each row is one checkout. The p95 time fell from 586 ms to 136 ms. Your timings will differ.</p>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="section-head" data-enter><h2 id="install-title">Install Incident Lab</h2></div>
+      <div class="wrap">
+        <div class="surface install-card" data-tabs data-enter>
+          <div class="tabs" aria-label="Which command" hidden>
+            <button class="tab" type="button" id="setup-core" aria-controls="command-core">Node.js labs</button>
+            <button class="tab" type="button" id="setup-all" aria-controls="command-all">Every lab</button>
+            <button class="tab" type="button" id="setup-stop" aria-controls="command-stop">Stop it</button>
           </div>
-          <div id="command-core" class="command-option" data-command>
-            <p>Start the workbench and the base runtime.</p>
-            <div class="command-row"><pre><code>node scripts/lab.mjs</code></pre><button type="button" class="copy" hidden>Copy</button></div>
-            <p class="copy-status" role="status"></p>
+          <div class="panel" id="command-core"><p>Clone the repo, then run this inside the <code>incident-lab</code> folder. It prints your sign-in the first time.</p><button type="button" class="install block" data-copy="node scripts/lab.mjs" aria-label="Copy: node scripts/lab.mjs"><code><span class="p" aria-hidden="true">$</span>node scripts/lab.mjs</code><span class="install-copy" aria-hidden="true"><svg class="is-copy" viewBox="0 0 16 16" stroke-width="1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 2.9H4.7a1.8 1.8 0 0 0-1.8 1.8v5.8"/></svg><svg class="is-check" viewBox="0 0 16 16" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span class="sr" role="status"></span></button></div>
+          <div class="panel" id="command-all"><p>This also builds the Go, Python and Kubernetes runtimes, so the first run takes longer.</p><button type="button" class="install block" data-copy="node scripts/lab.mjs --all-runtimes" aria-label="Copy: node scripts/lab.mjs --all-runtimes"><code><span class="p" aria-hidden="true">$</span>node scripts/lab.mjs --all-runtimes</code><span class="install-copy" aria-hidden="true"><svg class="is-copy" viewBox="0 0 16 16" stroke-width="1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 2.9H4.7a1.8 1.8 0 0 0-1.8 1.8v5.8"/></svg><svg class="is-check" viewBox="0 0 16 16" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span class="sr" role="status"></span></button></div>
+          <div class="panel" id="command-stop"><p>Stop your workspaces in the app first. Your attempts and history are kept.</p><button type="button" class="install block" data-copy="node scripts/lab.mjs stop" aria-label="Copy: node scripts/lab.mjs stop"><code><span class="p" aria-hidden="true">$</span>node scripts/lab.mjs stop</code><span class="install-copy" aria-hidden="true"><svg class="is-copy" viewBox="0 0 16 16" stroke-width="1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 2.9H4.7a1.8 1.8 0 0 0-1.8 1.8v5.8"/></svg><svg class="is-check" viewBox="0 0 16 16" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span class="sr" role="status"></span></button></div>
+        </div>
+        <ul class="cells stack" data-enter>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10.5 6v12L16 28 5.5 22V10z"/><path d="M12 20v-8l8 8v-8"/></svg>Node.js</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12h7M1 16h6M4 20h5"/><path d="M19 12.500a5 5 0 1 0 .5 6.500v-3H16"/><circle cx="26" cy="16" r="4.500"/></svg>Go</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="9" ry="4"/><path d="M7 8v16c0 2.2 4 4 9 4s9-1.8 9-4V8M7 16c0 2.2 4 4 9 4s9-1.8 9-4"/></svg>PostgreSQL</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg>Redis</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v10.5M16 18.5V29M3 16h10.5M18.5 16H29"/></svg>Kubernetes</li>
+        </ul>
+        <p class="under" data-enter>Requires <a class="link" href="https://nodejs.org/en/download">Node.js 22+</a> and <a class="link" href="https://docs.docker.com/get-started/get-docker/">Docker</a>. No Git? <a class="link" href="./downloads/incident-lab.tar" download>Download the source</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="workbench" aria-labelledby="bench-title">
+      <div class="wrap-wide">
+        <div class="bench" data-dark>
+          <div class="bench-top">
+            <div data-enter><p class="bench-brand"><span><svg class="mark" viewBox="0 0 28 28" stroke-width="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8V4h18v20H5v-4"/><path class="pulse" d="M2 14h6l3-6 5 12 3-6h7"/></svg></span>Workbench</p><h2 id="bench-title">The whole incident in one window</h2><p>Read the brief, edit the real files, use a real terminal and submit for grading. It runs in your browser and stays on your machine.</p></div>
+            <div class="bench-actions" data-enter><a class="btn btn-light" href="#install">Install it <svg class="arrow" viewBox="0 0 16 16" stroke-width="1.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="https://github.com/Arya-shivam/incident-lab"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>Source</a></div>
           </div>
-          <div id="command-all" class="command-option" data-command>
-            <p>Also build the Go, Python, and Kubernetes runtimes.</p>
-            <div class="command-row"><pre><code>node scripts/lab.mjs --all-runtimes</code></pre><button type="button" class="copy" hidden>Copy</button></div>
-            <p class="copy-status" role="status"></p>
-          </div>
-          <p class="setup-note">On your first run, sign in with the credentials printed in your terminal.</p>
-          <div class="local-ready">
-            <p>Already running Incident Lab?</p>
-            <a class="text-link" href="http://127.0.0.1:4310/#practice/domains?domain=Caching&amp;q=A+price+that+will+not+change">Open the pricing lab in your local workbench <span aria-hidden="true">↗</span></a>
+          <div class="bench-stage" data-story aria-hidden="true">
+            <i class="bench-glow"></i>
+            <div class="window">
+              <div class="rail"><div class="lights"><i></i><i></i><i></i></div>
+                <b>Checkout is timing out after tonight’s release</b><p>SEV-2 · 45–60 min</p>
+                <ul><li class="sel">checkout-client.mjs</li><li>prices.mjs</li><li>replay.mjs</li><li>schema.mjs</li><li>server.mjs</li><li>store.mjs</li><li>README.md</li></ul>
+              </div>
+              <div class="editor"><div class="win-bar"><b>checkout-client.mjs</b><span>All changes saved</span></div>
+<pre><code><span><u>const</u> responseDeadlineMs = <q>180</q>;</span>
+<span></span>
+<span><s>// Used by both Preview and terminal replay.</s></span>
+<span><u>export function</u> makeCheckoutSender(base = <q>''</q>) {</span>
+<span>  <u>return async</u> ({ checkout, key, requestId }) =&gt; {</span>
+<span>    <u>const</u> signal = AbortSignal.timeout(responseDeadlineMs);</span>
+<span>    <u>try</u> {</span>
+<span>      <u>const</u> response = <u>await</u> fetch(`${base}/api/checkout`, {</span>
+<span>        method: <q>'POST'</q>,</span>
+<span>        headers: {</span>
+<span>          <q>'content-type'</q>: <q>'application/json'</q>,</span>
+<span>          <q>'idempotency-key'</q>: key,</span>
+<span>          <q>'x-request-id'</q>: requestId</span>
+<span>        },</span>
+<span>        body: JSON.stringify(checkout),</span>
+<span>        signal</span>
+<span>      });</span>
+<span>      <u>return</u> { status: response.status, body: <u>await</u> response.json() };</span></code></pre></div>
+              <div class="term"><div class="win-bar"><b>Terminal</b><span>Logs</span><span>Checks</span></div>
+                <div class="term-body"><p><span class="p">$</span> <span data-type>node replay.mjs</span><i class="caret"></i></p><p data-step>60 checkouts</p><p data-step>27 confirmed</p><p data-step class="hot">33 timed out</p><p data-step>0 other failures</p><p data-step>97 additional sends</p><p data-step>p95 586 ms</p></div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-title">
+      <div class="section-head" data-enter><h2 id="questions-title">Common questions</h2></div>
+      <div class="wrap"><div class="cells faq">
+        <div><div data-enter><h3>What do I need on my machine?</h3><p>Node.js 22 or newer, and Docker running Linux containers. On Windows, Docker Desktop with WSL2 works well. Keep about 10 GB of disk free if you build every runtime.</p></div></div>
+        <div><div data-enter><h3>Is it free?</h3><p>Yes. The source is on GitHub under the MIT license. You only pay for AI if you bring your own API key.</p></div></div>
+        <div><div data-enter><h3>Does my code leave my computer?</h3><p>The labs, terminal, grading and history all run locally. If you turn on the assistant, the files and logs it reads go to the model provider you chose.</p></div></div>
+        <div><div data-enter><h3>Which languages can I practice in?</h3><p>JavaScript and Go have the most labs, and one lab also comes in Python. The database and DevOps labs add SQL, Kubernetes and Helm.</p></div></div>
+        <div><div data-enter><h3>Can I see the answer if I’m stuck?</h3><p>Yes. After a graded submission you can reveal a debrief with the diagnosis and further reading, or retry without opening it.</p></div></div>
+        <div><div data-enter><h3>How long does a lab take?</h3><p>Between 20 and 75 minutes. The booking lab is the shortest, and the 3 AM incident takes 45 to 60.</p></div></div>
+      </div></div>
+    </section>
+
+    <section class="scene" aria-labelledby="scene-title">
+      <div class="scene-stage">
+        <i class="scene-night" aria-hidden="true"></i>
+        <i class="scene-sun day" aria-hidden="true"></i>
+        <i class="scene-sun dusk" aria-hidden="true"></i>
+        <h2 id="scene-title"><span class="scene-lead">AI can write the fix</span> <span class="scene-key">You explain it.</span></h2>
       </div>
     </section>
   </main>
-  <footer class="frame footer">
-    <a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">Incident Lab</a>
-    <p><a href="https://github.com/Arya-shivam/incident-lab">Source on GitHub</a> · MIT-licensed · Runs locally</p>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+
+  <footer class="footer" data-dark>
+    <div class="wrap-wide foot-grid">
+      <div data-enter><h2>Start with one bug</h2><p>Clone the repo and open the price lab. It takes 25 to 40 minutes.</p><button type="button" class="install cream" data-copy="git clone https://github.com/Arya-shivam/incident-lab" aria-label="Copy: git clone https://github.com/Arya-shivam/incident-lab"><code><span class="p" aria-hidden="true">$</span>git clone https://github.com/Arya-shivam/incident-lab</code><span class="install-copy" aria-hidden="true"><svg class="is-copy" viewBox="0 0 16 16" stroke-width="1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 2.9H4.7a1.8 1.8 0 0 0-1.8 1.8v5.8"/></svg><svg class="is-check" viewBox="0 0 16 16" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span><span class="sr" role="status"></span></button></div>
+      <nav aria-label="On this page" data-enter><h3>Practice</h3><ul><li><a href="#labs">Labs</a></li><li><a href="#incident">3 AM incident</a></li><li><a href="#install">Install</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+      <nav aria-label="Project" data-enter><h3>Project</h3><ul><li><a href="https://github.com/Arya-shivam/incident-lab">GitHub</a></li><li><a href="https://github.com/Arya-shivam/incident-lab/issues">Issues</a></li><li><a href="https://github.com/Arya-shivam/incident-lab/issues/new?title=Collaborator%20request&amp;body=%3C%21--%20This%20issue%20is%20public.%20Do%20not%20include%20private%20details.%20The%20maintainer%20will%20review%20your%20request.%20--%3E%0A%0A%23%23%20What%20would%20you%20like%20to%20contribute%3F%0A%0A%23%23%20Relevant%20work%20or%20pull%20requests%20%28optional%29">Collaborate</a></li><li><a href="./downloads/incident-lab.tar" download>Source download</a></li></ul></nav>
+    </div>
+    <p class="wrap-wide foot-notes"><span>Open-source debugging practice that runs on your machine.</span><a href="https://github.com/Arya-shivam/incident-lab/blob/main/LICENSE">MIT license</a></p>
+    <div class="sunrise"><i class="sunrise-glow" aria-hidden="true"></i><a class="word" href="#top" aria-label="Incident Lab, back to top"><span aria-hidden="true">IncidentLab</span></a></div>
   </footer>
 </body>
 </html>

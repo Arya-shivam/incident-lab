@@ -1,0 +1,64 @@
+{
+  "source": "https://trentorch.com/",
+  "captured": "2026-12-15, light theme, 1440x900",
+  "tokens": {
+    "spacing": { "scale": [8, 10, 12, 14, 18, 22, 26, 32, 64, 96], "base_unit": 2 },
+    "typography": {
+      "families": ["Instrument Sans", "Instrument Serif", "Geist Mono"],
+      "scale": [
+        { "role": "hero", "size": "clamp(42px, 5.1vw, 80px)", "weight": "600", "line_height": "0.96", "tracking": "-0.042em", "family": "Instrument Sans" },
+        { "role": "section heading", "size": "clamp(34px, 3.7vw, 56px)", "weight": "600", "family": "Instrument Sans" },
+        { "role": "aside", "size": "46px", "weight": "400", "tracking": "-0.01em", "family": "Instrument Serif" },
+        { "role": "lede", "size": "clamp(17px, 1.35vw, 19.5px)", "weight": "400", "line_height": "1.5", "family": "Instrument Sans" },
+        { "role": "body", "size": "17px", "weight": "400", "family": "Instrument Sans" },
+        { "role": "figure label", "size": "11.5px", "weight": "500", "family": "Geist Mono" }
+      ]
+    },
+    "colors": [
+      { "role": "page", "value": "#fcfcfa" },
+      { "role": "card", "value": "#ffffff" },
+      { "role": "recess", "value": "#f1f1ee" },
+      { "role": "hairline", "value": "#e8e8e3" },
+      { "role": "text", "value": "#171820" },
+      { "role": "text secondary", "value": "#4a4b55" },
+      { "role": "text tertiary", "value": "#6b6c74" },
+      { "role": "accent mark", "value": "#d11f1f" },
+      { "role": "accent text", "value": "#ae1717" },
+      { "role": "accent wash", "value": "#f8dada" }
+    ],
+    "radius": ["4px", "6px", "10px", "12px", "999px"],
+    "shadows": ["0 14px 38px -28px rgba(23,24,32,.24)", "0 22px 48px -30px rgba(23,24,32,.30)"],
+    "motion": { "ease": "cubic-bezier(.16, 1, .3, 1)", "durations_ms": [180, 280, 520] },
+    "grid": { "max_width": "1360px", "columns": 12, "gutter": "24px", "page_pad": "clamp(20px, 4vw, 48px)" }
+  },
+  "taste": [
+    {
+      "name": "The drawing is the demo",
+      "trigger": "When showing a technical product that has no photogenic object",
+      "decision": "Chose live line-drawn figures over product screenshots",
+      "reason": "Because an engineer trusts a mechanism they can poke more than a picture of an interface",
+      "evidence": ["hero network traces one neuron's reach on hover", "KV-cache sliders recompute 34.4 GB", "no product screenshot on a 16,441px page"]
+    },
+    {
+      "name": "Red means look here",
+      "trigger": "When every section needs a point of focus",
+      "decision": "Chose one red used as a pointer over a multi-colour palette per topic",
+      "reason": "Because one colour with one job tells the reader which of 50 identical lines matters",
+      "evidence": ["#d11f1f measures 0% of background area across 14 uses", "each module glyph is black line work with one red element", "separate text red #ae1717 for contrast"]
+    },
+    {
+      "name": "Three voices, three jobs",
+      "trigger": "When claims, asides and data all compete for attention",
+      "decision": "Chose three type families with fixed roles over one family in many weights",
+      "reason": "Because a change of voice tells the reader whether a line is a claim, a comment or a measurement",
+      "evidence": ["headlines in Instrument Sans 600 at -0.042em", "Instrument Serif only for asides and formulas", "Geist Mono at 10 to 12.5px for labels"]
+    },
+    {
+      "name": "Flat paper, one dark room",
+      "trigger": "When separating 12 sections",
+      "decision": "Chose 1px hairlines and space over tinted bands, gradients and heavy shadows",
+      "reason": "Because the single dark section at the end then reads as a destination",
+      "evidence": ["page #fcfcfa against cards #ffffff", "hairline #e8e8e3", "only the closing section is #171820"]
+    }
+  ]
+}
