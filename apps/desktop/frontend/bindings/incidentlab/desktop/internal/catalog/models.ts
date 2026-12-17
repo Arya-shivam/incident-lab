@@ -8,6 +8,9 @@ export interface Brief {
     "brief": string;
     "objectives": string[] | null;
     "reproduction": string[] | null;
+    "hints": string[] | null;
+    "starter": { [_ in string]?: { [_ in string]?: string } | null } | null;
+    "checkFiles": { [_ in string]?: string } | null;
 }
 
 export interface Catalog {
@@ -25,6 +28,7 @@ export interface DomainCard {
     "difficulty": string;
     "stack": string[] | null;
     "variants": Variant[] | null;
+    "requiresDocker": boolean;
 }
 
 export interface IncidentCard {

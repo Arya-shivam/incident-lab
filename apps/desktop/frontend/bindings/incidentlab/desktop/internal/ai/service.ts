@@ -13,6 +13,10 @@ export function Ask(exerciseID: string, question: string): $CancellablePromise<$
     return $Call.ByID(4039920072, exerciseID, question);
 }
 
+export function AskWithContext(exerciseID: string, language: string, codeContext: string, testOutput: string, question: string): $CancellablePromise<$models.AskResponse> {
+    return $Call.ByID(3836087251, exerciseID, language, codeContext, testOutput, question);
+}
+
 export function Close(): $CancellablePromise<void> {
     return $Call.ByID(2311021117);
 }

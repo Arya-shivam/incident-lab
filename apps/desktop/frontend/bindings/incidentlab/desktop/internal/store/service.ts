@@ -49,6 +49,10 @@ export function ListMessages(exerciseID: string): $CancellablePromise<$models.Ch
     return $Call.ByID(382976622, exerciseID);
 }
 
+export function LoadWorkspaceFiles(exerciseID: string, language: string): $CancellablePromise<{ [_ in string]?: string } | null> {
+    return $Call.ByID(1604704526, exerciseID, language);
+}
+
 export function LogActivity(exerciseID: string, exerciseTitle: string, action: string, detail: string): $CancellablePromise<void> {
     return $Call.ByID(3640858081, exerciseID, exerciseTitle, action, detail);
 }
@@ -57,12 +61,24 @@ export function RecordOpen(exerciseID: string, title: string, kind: string): $Ca
     return $Call.ByID(1746293983, exerciseID, title, kind);
 }
 
+export function RecordTestRun(exerciseID: string, language: string, passed: boolean, passedCount: number, totalCount: number, output: string, durationMs: number): $CancellablePromise<void> {
+    return $Call.ByID(1826475840, exerciseID, language, passed, passedCount, totalCount, output, durationMs);
+}
+
+export function ResetWorkspaceFiles(exerciseID: string, language: string): $CancellablePromise<void> {
+    return $Call.ByID(2430929037, exerciseID, language);
+}
+
 export function SaveDraft(name: string, content: string): $CancellablePromise<void> {
     return $Call.ByID(2034899070, name, content);
 }
 
 export function SaveNotes(exerciseID: string, title: string, kind: string, notes: string): $CancellablePromise<$models.ExerciseProgress> {
     return $Call.ByID(2092767936, exerciseID, title, kind, notes);
+}
+
+export function SaveWorkspaceFile(exerciseID: string, language: string, filePath: string, content: string): $CancellablePromise<void> {
+    return $Call.ByID(1373185070, exerciseID, language, filePath, content);
 }
 
 export function SetSetting(key: string, value: string): $CancellablePromise<void> {

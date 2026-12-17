@@ -12,6 +12,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"incidentlab/desktop/internal/ai"
 	"incidentlab/desktop/internal/catalog"
+	"incidentlab/desktop/internal/runner"
 	"incidentlab/desktop/internal/store"
 	"incidentlab/desktop/internal/update"
 	"incidentlab/desktop/internal/workbench"
@@ -66,6 +67,7 @@ func run() error {
 	defer userStore.Close()
 	aiService := ai.New(userStore, service)
 	defer aiService.Close()
+	runnerService := runner.New(userStore, service)
 	var browserArgs []string
 	if port, err := strconv.ParseUint(os.Getenv("INCIDENT_LAB_VERIFY_PORT"), 10, 16); err == nil && port >= 1024 {
 		browserArgs = []string{"--remote-debugging-address=127.0.0.1", "--remote-debugging-port=" + strconv.Itoa(int(port))}
@@ -104,6 +106,7 @@ func run() error {
 			application.NewService(service),
 			application.NewService(userStore),
 			application.NewService(aiService),
+			application.NewService(runnerService),
 			application.NewService(launch),
 			application.NewService(update.New(func() { app.Quit() })),
 		},

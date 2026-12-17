@@ -3,6 +3,7 @@ import {Button} from '@mantine/core';
 import {
   ArrowDownToLine,
   CheckCircle2,
+  Cpu,
   Database,
   KeyRound,
   RefreshCw,
@@ -18,10 +19,13 @@ import {
   TestConnection,
 } from '../bindings/incidentlab/desktop/internal/ai/service';
 import type {CLIDetection, Config, TestResult} from '../bindings/incidentlab/desktop/internal/ai/models';
+import {DetectRuntimes} from '../bindings/incidentlab/desktop/internal/runner/service';
+import type {RuntimeStatus} from '../bindings/incidentlab/desktop/internal/runner/models';
 import {ClearActivity, GetStorageInfo} from '../bindings/incidentlab/desktop/internal/store/service';
 import type {StorageInfo} from '../bindings/incidentlab/desktop/internal/store/models';
 import {Check, Install} from '../bindings/incidentlab/desktop/internal/update/service';
 import type {Status} from '../bindings/incidentlab/desktop/internal/update/models';
+import WorkbenchLaunch from './WorkbenchLaunch';
 
 function formatBytes(bytes: number) {
   if (!bytes) return '0 B';
@@ -38,6 +42,7 @@ export default function SettingsView({
   onDataChanged: () => void;
 }) {
   const [clis, setClis] = useState<CLIDetection[]>([]);
+  const [runtimes, setRuntimes] = useState<RuntimeStatus[]>([]);
   const [detecting, setDetecting] = useState(true);
   const [config, setConfig] = useState<Config>({
     provider: 'none',
@@ -64,12 +69,14 @@ export default function SettingsView({
   async function refreshAll() {
     setDetecting(true);
     try {
-      const [detected, currentCfg, storageInfo] = await Promise.all([
+      const [detectedCLIs, detectedRuntimes, currentCfg, storageInfo] = await Promise.all([
         DetectCLIs(),
+        DetectRuntimes(),
         GetConfig(),
         GetStorageInfo(),
       ]);
-      setClis(detected ?? []);
+      setClis(detectedCLIs ?? []);
+      setRuntimes(detectedRuntimes ?? []);
       setConfig(currentCfg);
       setStorage(storageInfo);
     } finally {
@@ -164,7 +171,7 @@ export default function SettingsView({
       <div className="page-head">
         <div>
           <h1>Settings</h1>
-          <p className="muted">Connect your AI CLI subscription (no API key needed), manage updates, and inspect local SQLite data.</p>
+          <p className="muted">Connect your AI CLI subscription (no API key needed), check installed languages, manage updates, and inspect local SQLite data.</p>
         </div>
       </div>
 
@@ -181,7 +188,7 @@ export default function SettingsView({
             leftSection={<RefreshCw size={13} />}
             onClick={() => void refreshAll()}
           >
-            Refresh CLIs
+            Refresh detection
           </Button>
         </div>
 
@@ -341,6 +348,32 @@ export default function SettingsView({
         )}
       </section>
 
+      <section className="settings-card" aria-labelledby="settings-runtimes-title">
+        <div className="settings-card-head">
+          <div>
+            <h2 id="settings-runtimes-title"><Cpu size={16} /> Local Runtimes &amp; Docker</h2>
+            <p className="muted">Standalone coding and LLD exercises run directly with installed languages — Docker is only needed for Postgres, Redis, or Kubernetes labs.</p>
+          </div>
+        </div>
+
+        <div className="runtime-grid">
+          {runtimes.map(rt => (
+            <div key={rt.id} className="runtime-tile">
+              <div className="provider-tile-top">
+                <strong>{rt.name}</strong>
+                <span className={`pill ${rt.ready ? 'pill-ok' : rt.installed ? 'pill-warn' : 'pill-muted'}`}>
+                  {rt.ready ? 'Ready locally' : rt.installed ? 'Stopped' : 'Not installed'}
+                </span>
+              </div>
+              <p className="provider-account">{rt.version || (rt.installed ? 'Installed' : 'Not detected on PATH')}</p>
+              <p className="provider-detail">{rt.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <WorkbenchLaunch onStarted={onDataChanged} />
+      </section>
+
       <section className="settings-card" aria-labelledby="settings-updates-title">
         <div className="settings-card-head">
           <div>
@@ -394,7 +427,7 @@ export default function SettingsView({
         <div className="settings-card-head">
           <div>
             <h2 id="settings-data-title"><Database size={16} /> Local User Data (SQLite)</h2>
-            <p className="muted">All progress, notes, activity history, scratchpad drafts, and AI settings are stored locally on your PC.</p>
+            <p className="muted">All progress, saved code, notes, activity history, and AI settings are stored locally on your PC.</p>
           </div>
         </div>
 

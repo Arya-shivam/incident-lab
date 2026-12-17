@@ -13,15 +13,16 @@ type Variant struct {
 }
 
 type DomainCard struct {
-	ID         string    `json:"id"`
-	Title      string    `json:"title"`
-	Duration   string    `json:"duration"`
-	Domain     string    `json:"domain"`
-	Language   string    `json:"language"`
-	Summary    string    `json:"summary"`
-	Difficulty string    `json:"difficulty"`
-	Stack      []string  `json:"stack"`
-	Variants   []Variant `json:"variants"`
+	ID             string    `json:"id"`
+	Title          string    `json:"title"`
+	Duration       string    `json:"duration"`
+	Domain         string    `json:"domain"`
+	Language       string    `json:"language"`
+	Summary        string    `json:"summary"`
+	Difficulty     string    `json:"difficulty"`
+	Stack          []string  `json:"stack"`
+	Variants       []Variant `json:"variants"`
+	RequiresDocker bool      `json:"requiresDocker"`
 }
 
 type IncidentCard struct {
@@ -39,12 +40,15 @@ type Catalog struct {
 }
 
 type Brief struct {
-	ID           string   `json:"id"`
-	Title        string   `json:"title"`
-	Scenario     string   `json:"scenario"`
-	Brief        string   `json:"brief"`
-	Objectives   []string `json:"objectives"`
-	Reproduction []string `json:"reproduction"`
+	ID           string                       `json:"id"`
+	Title        string                       `json:"title"`
+	Scenario     string                       `json:"scenario"`
+	Brief        string                       `json:"brief"`
+	Objectives   []string                     `json:"objectives"`
+	Reproduction []string                     `json:"reproduction"`
+	Hints        []string                     `json:"hints"`
+	Starter      map[string]map[string]string `json:"starter"`
+	PrivateFiles map[string]string            `json:"checkFiles"`
 }
 
 type bundle struct {

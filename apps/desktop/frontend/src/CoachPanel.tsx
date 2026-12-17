@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Button} from '@mantine/core';
 import {Send, Settings, Sparkles, Trash2} from 'lucide-react';
-import {Ask} from '../bindings/incidentlab/desktop/internal/ai/service';
+import {AskWithContext} from '../bindings/incidentlab/desktop/internal/ai/service';
 import type {Config} from '../bindings/incidentlab/desktop/internal/ai/models';
 import {ClearMessages, ListMessages} from '../bindings/incidentlab/desktop/internal/store/service';
 import type {ChatMessage} from '../bindings/incidentlab/desktop/internal/store/models';
@@ -16,20 +16,28 @@ const providerLabels: Record<string, string> = {
 
 const starterPrompts = [
   'Explain this problem in simple terms',
-  'Where should I look first?',
-  'Give me a small hint without spoiling the fix',
+  'Review my current code and point out any bug',
+  'Why did my latest test fail? Give a small hint',
 ];
 
 export default function CoachPanel({
   exerciseId,
+  language = '',
+  codeContext = '',
+  testOutput = '',
   aiConfig,
   onOpenSettings,
   onActivity,
+  embedded = false,
 }: {
   exerciseId: string;
+  language?: string;
+  codeContext?: string;
+  testOutput?: string;
   aiConfig: Config | null;
   onOpenSettings: () => void;
   onActivity: () => void;
+  embedded?: boolean;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState('');
@@ -65,7 +73,7 @@ export default function CoachPanel({
     setBusy(true);
     setError('');
     try {
-      const result = await Ask(exerciseId, trimmed);
+      const result = await AskWithContext(exerciseId, language, codeContext, testOutput, trimmed);
       setMessages(prev => [...prev, result.userMessage, result.assistantMessage]);
       setQuestion('');
       onActivity();
@@ -87,7 +95,7 @@ export default function CoachPanel({
   }
 
   return (
-    <aside className="coach-panel" aria-label="AI debugging coach">
+    <aside className={`coach-panel${embedded ? ' coach-panel-embedded' : ''}`} aria-label="AI debugging coach">
       <div className="coach-header">
         <div className="coach-title">
           <Sparkles size={15} />
@@ -108,7 +116,7 @@ export default function CoachPanel({
 
       {!connected ? (
         <div className="coach-setup">
-          <p>Connect your Claude, Codex, or Gemini CLI subscription to get hints and explanations without an API key.</p>
+          <p>Connect your Claude, Codex, or Gemini CLI subscription in Settings to get code-aware hints without an API key.</p>
           <Button size="xs" variant="light" onClick={onOpenSettings}>
             Connect CLI in Settings
           </Button>
@@ -118,7 +126,7 @@ export default function CoachPanel({
           <div className="coach-messages" aria-live="polite">
             {messages.length === 0 ? (
               <div className="coach-empty">
-                <p>Ask anything about this exercise. Your chat history is saved locally in SQLite.</p>
+                <p>The coach can see your current code{testOutput ? ' and latest test output' : ''}. Chat history saves locally in SQLite.</p>
                 <div className="coach-chips">
                   {starterPrompts.map(prompt => (
                     <button
@@ -163,7 +171,7 @@ export default function CoachPanel({
               rows={2}
               value={question}
               disabled={busy}
-              placeholder="Ask for a hint, explanation, or next step… (Ctrl+Enter to send)"
+              placeholder="Ask about your code or failing test… (Ctrl+Enter)"
               onChange={event => setQuestion(event.target.value)}
               onKeyDown={event => {
                 if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {

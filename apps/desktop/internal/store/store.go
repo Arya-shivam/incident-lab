@@ -140,6 +140,25 @@ func (s *Service) migrate() error {
 			content TEXT NOT NULL,
 			updated_at TEXT NOT NULL
 		);`,
+		`CREATE TABLE IF NOT EXISTS workspace_files (
+			exercise_id TEXT NOT NULL,
+			language TEXT NOT NULL,
+			file_path TEXT NOT NULL,
+			content TEXT NOT NULL,
+			updated_at TEXT NOT NULL,
+			PRIMARY KEY (exercise_id, language, file_path)
+		);`,
+		`CREATE TABLE IF NOT EXISTS test_runs (
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
+			exercise_id TEXT NOT NULL,
+			language TEXT NOT NULL,
+			passed INTEGER NOT NULL,
+			passed_count INTEGER NOT NULL DEFAULT 0,
+			total_count INTEGER NOT NULL DEFAULT 0,
+			output TEXT NOT NULL,
+			duration_ms INTEGER NOT NULL DEFAULT 0,
+			created_at TEXT NOT NULL
+		);`,
 	}
 	for _, stmt := range statements {
 		if _, err := s.db.Exec(stmt); err != nil {
@@ -467,6 +486,61 @@ func (s *Service) GetDraft(name string) (string, error) {
 		return "", nil
 	}
 	return content, err
+}
+
+func (s *Service) SaveWorkspaceFile(exerciseID, language, filePath, content string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	_, err := s.db.Exec(
+		`INSERT INTO workspace_files(exercise_id, language, file_path, content, updated_at) VALUES(?, ?, ?, ?, ?)
+		 ON CONFLICT(exercise_id, language, file_path) DO UPDATE SET content = excluded.content, updated_at = excluded.updated_at`,
+		exerciseID, language, filePath, content, nowUTC(),
+	)
+	return err
+}
+
+func (s *Service) LoadWorkspaceFiles(exerciseID, language string) (map[string]string, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rows, err := s.db.Query(
+		`SELECT file_path, content FROM workspace_files WHERE exercise_id = ? AND language = ?`,
+		exerciseID, language,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]string{}
+	for rows.Next() {
+		var p, c string
+		if err := rows.Scan(&p, &c); err != nil {
+			return nil, err
+		}
+		out[p] = c
+	}
+	return out, rows.Err()
+}
+
+func (s *Service) ResetWorkspaceFiles(exerciseID, language string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	_, err := s.db.Exec(`DELETE FROM workspace_files WHERE exercise_id = ? AND language = ?`, exerciseID, language)
+	return err
+}
+
+func (s *Service) RecordTestRun(exerciseID, language string, passed bool, passedCount, totalCount int, output string, durationMs int64) error {
+	p := 0
+	if passed {
+		p = 1
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	_, err := s.db.Exec(
+		`INSERT INTO test_runs(exercise_id, language, passed, passed_count, total_count, output, duration_ms, created_at)
+		 VALUES(?, ?, ?, ?, ?, ?, ?, ?)`,
+		exerciseID, language, p, passedCount, totalCount, output, durationMs, nowUTC(),
+	)
+	return err
 }
 
 func (s *Service) ClearActivity() error {

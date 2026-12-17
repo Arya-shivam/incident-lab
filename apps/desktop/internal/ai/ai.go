@@ -476,6 +476,10 @@ func (s *Service) TestConnection(ctx context.Context, input Config) TestResult {
 }
 
 func (s *Service) Ask(ctx context.Context, exerciseID, question string) (AskResponse, error) {
+	return s.AskWithContext(ctx, exerciseID, "", "", "", question)
+}
+
+func (s *Service) AskWithContext(ctx context.Context, exerciseID, language, codeContext, testOutput, question string) (AskResponse, error) {
 	question = strings.TrimSpace(question)
 	if question == "" {
 		return AskResponse{}, errors.New("enter a question first")
@@ -489,7 +493,10 @@ func (s *Service) Ask(ctx context.Context, exerciseID, question string) (AskResp
 	}
 
 	var briefContext strings.Builder
-	title := "Scratchpad"
+	title := exerciseID
+	if title == "" || title == "scratchpad" {
+		title = "Scratchpad"
+	}
 	if exerciseID != "" && exerciseID != "scratchpad" {
 		if brief, err := s.catalog.GetBrief(exerciseID); err == nil {
 			title = brief.Title
@@ -503,17 +510,26 @@ func (s *Service) Ask(ctx context.Context, exerciseID, question string) (AskResp
 			if len(brief.Objectives) > 0 {
 				briefContext.WriteString("Objectives:\n- " + strings.Join(brief.Objectives, "\n- ") + "\n")
 			}
-			if len(brief.Reproduction) > 0 {
-				briefContext.WriteString("Investigation steps:\n- " + strings.Join(brief.Reproduction, "\n- ") + "\n")
+		} else {
+			briefContext.WriteString("Exercise ID: " + exerciseID + "\n")
+		}
+		if progress, err := s.store.GetProgress(exerciseID); err == nil {
+			if progress.Title != "" {
+				title = progress.Title
+			}
+			if strings.TrimSpace(progress.Notes) != "" {
+				briefContext.WriteString("\nLearner's saved notes:\n" + progress.Notes + "\n")
 			}
 		}
-		if progress, err := s.store.GetProgress(exerciseID); err == nil && strings.TrimSpace(progress.Notes) != "" {
-			briefContext.WriteString("\nLearner's saved notes:\n" + progress.Notes + "\n")
-		}
-	} else {
-		if draft, err := s.store.GetDraft("scratchpad.go"); err == nil && strings.TrimSpace(draft) != "" {
-			briefContext.WriteString("Exercise: Go URL Shortener Scratchpad\nCurrent code:\n```go\n" + draft + "\n```\n")
-		}
+	}
+	if strings.TrimSpace(language) != "" {
+		briefContext.WriteString("\nLanguage: " + language + "\n")
+	}
+	if strings.TrimSpace(codeContext) != "" {
+		briefContext.WriteString("\nLearner's current code:\n" + truncate(codeContext, 8000) + "\n")
+	}
+	if strings.TrimSpace(testOutput) != "" {
+		briefContext.WriteString("\nLatest test run output:\n" + truncate(testOutput, 4000) + "\n")
 	}
 
 	history, _ := s.store.ListMessages(exerciseID)

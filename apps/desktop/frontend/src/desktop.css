@@ -1414,6 +1414,8 @@ header .mantine-TextInput-root + .update-control {
   .desktop-brief-layout,
   .scratchpad-layout,
   .provider-grid,
+  .runtime-grid,
+  .lld-cards,
   .settings-fields {
     grid-template-columns: 1fr;
   }
@@ -1435,3 +1437,578 @@ header .mantine-TextInput-root + .update-control {
     gap: 10px;
   }
 }
+
+/* Collapsed icon rail in full-bleed IDE mode */
+.sidebar-rail {
+  padding: 0 8px;
+}
+
+.sidebar-rail span,
+.sidebar-rail b,
+.sidebar-rail small {
+  display: none;
+}
+
+.sidebar-rail button,
+.sidebar-rail .brand,
+.sidebar-rail footer {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+/* Dashboard LLD quick strip */
+.lld-strip {
+  margin: 24px 0 26px;
+}
+
+.lld-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lld-card {
+  text-align: left;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--t-out) var(--ease), box-shadow var(--t-out) var(--ease);
+}
+
+.lld-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  transition-duration: var(--t-in);
+}
+
+.lld-card strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.lld-card p {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.lld-langs {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* Settings runtime grid */
+.runtime-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.runtime-tile {
+  background: var(--cream);
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Full-bleed HackerRank-style IDE Workspace */
+.content-ide {
+  height: calc(100vh - 58px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ide-loading {
+  padding: 28px;
+  max-width: 720px;
+}
+
+.ide-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.ide-topbar {
+  height: 54px;
+  padding: 0 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+}
+
+.ide-topbar-left,
+.ide-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ide-topbar h1 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.ide-back:hover {
+  background: var(--sunk);
+  color: var(--ink);
+}
+
+.ide-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--hair-strong);
+}
+
+.ide-lang-select {
+  background: var(--sunk);
+  border: 1px solid var(--hair-strong);
+  border-radius: 10px;
+  color: var(--ink);
+  font: 600 12.5px var(--sans);
+  padding: 5px 10px;
+  height: 30px;
+}
+
+.ide-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+}
+
+.ide-body.with-coach {
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr) 350px;
+}
+
+/* Left problem/files/notes pane */
+.ide-left {
+  background: var(--card);
+  border-right: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ide-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--sunk);
+  border-bottom: 1px solid var(--hair);
+  flex: none;
+}
+
+.ide-tabs button {
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: background-color var(--t-out) var(--ease), color var(--t-out) var(--ease);
+}
+
+.ide-tabs button[aria-selected='true'] {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgb(20 10 5 / 0.06), 0 1px 3px rgb(80 30 5 / 0.12);
+}
+
+.ide-left-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px 28px;
+}
+
+.ide-prose {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.ide-prose h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ide-prose p {
+  margin: 0 0 12px;
+}
+
+.ide-prose ul,
+.ide-prose ol {
+  margin: 0 0 14px;
+  padding-left: 18px;
+}
+
+.ide-prose li {
+  margin-bottom: 6px;
+}
+
+.ide-scenario {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.ide-runtime-note {
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--sunk);
+  padding: 8px 11px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.ide-hints {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+}
+
+.ide-hint-item {
+  background: var(--sunk);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.ide-hint-item p {
+  margin: 8px 0 2px;
+  color: var(--text-2);
+}
+
+.ide-file-tree-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+
+.ide-file-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  text-align: left;
+  margin-bottom: 3px;
+}
+
+.ide-file-row:hover {
+  background: var(--sunk);
+}
+
+.ide-file-row.active {
+  background: #fff1e6;
+  color: var(--hot);
+  font-weight: 600;
+}
+
+.ide-notes-pane textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--hair-strong);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Center IDE editor + console */
+.ide-center {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #140a05;
+}
+
+.ide-editor-bar {
+  height: 38px;
+  padding: 0 12px 0 6px;
+  background: #1c1009;
+  border-bottom: 1px solid rgb(255 246 239 / 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+
+.ide-file-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.ide-file-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgb(255 240 228 / 0.6);
+}
+
+.ide-file-tab.active {
+  background: #140a05;
+  color: #fff6ef;
+  box-shadow: inset 0 1px 0 var(--orange);
+}
+
+.ide-save-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgb(255 240 228 / 0.55);
+}
+
+.ide-topbar .ide-save-badge {
+  color: var(--text-2);
+}
+
+.ide-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Bottom Test Output Console */
+.ide-console {
+  flex: none;
+  background: #190e08;
+  border-top: 1px solid rgb(255 246 239 / 0.12);
+  color: #fff6ef;
+  display: flex;
+  flex-direction: column;
+}
+
+.ide-console.open {
+  height: 225px;
+}
+
+.ide-console-head {
+  height: 40px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 246 239 / 0.08);
+  flex: none;
+}
+
+.ide-console-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #fff6ef;
+}
+
+.ide-duration {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgb(255 240 228 / 0.6);
+}
+
+.ide-console-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.ide-console-tabs button {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  color: rgb(255 240 228 / 0.65);
+}
+
+.ide-console-tabs button.active {
+  background: rgb(255 246 239 / 0.12);
+  color: #fff6ef;
+}
+
+.ide-console-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.ide-console-empty {
+  color: rgb(255 240 228 / 0.68);
+  font-size: 13px;
+}
+
+.ide-console-notice {
+  background: rgb(255 91 20 / 0.14);
+  border: 1px solid rgb(255 91 20 / 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #ffc9a3;
+  font-size: 13px;
+}
+
+.ide-case-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ide-case-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.ide-case-list li.case-pass {
+  background: rgb(31 107 55 / 0.25);
+  color: #8ee5a9;
+}
+
+.ide-case-list li.case-fail {
+  background: rgb(194 65 12 / 0.28);
+  color: #ffb894;
+}
+
+.ide-case-list code {
+  margin-left: auto;
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.ide-console-raw {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #f8ede5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Docker-only lab stage */
+.ide-docker-stage {
+  flex: 1;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.ide-docker-card {
+  max-width: 620px;
+  width: 100%;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ide-docker-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--hot);
+  display: grid;
+  place-items: center;
+}
+
+.ide-docker-card .workbench-launch {
+  margin: 8px 0 0;
+  box-shadow: none;
+  border: 1px solid var(--hair-strong);
+  background: var(--cream);
+}
+
+/* Right Coach Drawer in IDE */
+.ide-right {
+  min-height: 0;
+  border-left: 1px solid var(--hair);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+}
+
+.coach-panel-embedded {
+  position: static;
+  border-radius: 0;
+  box-shadow: none;
+  max-height: none;
+  height: 100%;
+  flex: 1;
+}
+
+.coach-panel-embedded .coach-messages {
+  max-height: none;
+  flex: 1;
+}
+
