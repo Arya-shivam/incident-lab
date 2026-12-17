@@ -217,6 +217,12 @@ npm run build
 
 Permission regression tests cover workspace traversal and exact browser-origin matching. CI also builds the runtime and validates Helm rendering. Docker-backed exercise checks require the local services and runtime image.
 
+## Desktop migration and learning
+
+The [desktop specification](docs/desktop/SPEC.md) records the proposed Wails and Go architecture, decision reasons, verification gates, and implementation progress. The [learning index](docs/learning/README.md) explains each design concept in a separate file. The [Windows MVP](apps/desktop/README.md) includes offline briefs and a Go scratchpad. The full web application uses the stack below.
+
+Run `node scripts/check-desktop-docs.mjs` to check documentation links and coverage.
+
 ## Structure
 
 ```text

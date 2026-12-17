@@ -1,4 +1,7 @@
 node_modules/
+.tools/
+apps/desktop/build/
+apps/desktop/frontend/dist/
 apps/*/dist/
 .env
 .data/
@@ -14,3 +17,5 @@ coverage/
 .media/
 motion/**/.hyperframes/
 motion/renders/
+apps/desktop/assets/workbench.tar.gz
+apps/desktop/*.syso

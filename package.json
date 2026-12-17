@@ -14,7 +14,12 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "account:create": "npm run account:create -w @incident-lab/api --",
     "test": "npm run test -w @incident-lab/api",
-    "start": "npm run start -w @incident-lab/api"
+    "start": "npm run start -w @incident-lab/api",
+    "desktop:catalog": "node --import tsx scripts/package-desktop-catalog.mjs",
+    "desktop:build": "node scripts/desktop.mjs build",
+    "desktop:start": "node scripts/desktop.mjs start",
+    "desktop:test": "node scripts/desktop.mjs test",
+    "desktop:verify": "node scripts/verify-desktop.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.2.0",

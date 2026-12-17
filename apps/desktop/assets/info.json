@@ -1,0 +1,15 @@
+{
+  "fixed": {
+    "file_version": "0.1.0.0"
+  },
+  "info": {
+    "0000": {
+      "ProductVersion": "0.1.0",
+      "CompanyName": "Incident Lab",
+      "FileDescription": "Local coding and debugging practice",
+      "LegalCopyright": "Copyright © 2026 Incident Lab",
+      "ProductName": "Incident Lab",
+      "Comments": "Local coding and debugging practice"
+    }
+  }
+}

@@ -8,3 +8,6 @@ node_modules
 study_guide.md
 site
 motion
+.tools
+apps/desktop/assets/workbench.tar.gz
+apps/desktop/build

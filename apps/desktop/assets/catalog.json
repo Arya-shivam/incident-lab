@@ -1,0 +1,535 @@
+{
+  "catalog": {
+    "domains": [
+      {
+        "id": "broken-readiness",
+        "title": "Alive, but not ready",
+        "duration": "30–45 min",
+        "domain": "DevOps",
+        "language": "YAML",
+        "summary": "Trace application binding through Docker, a Kubernetes Service and a real Helm chart.",
+        "difficulty": "Guided",
+        "stack": [
+          "Node.js",
+          "Docker",
+          "PostgreSQL 16",
+          "Kubernetes",
+          "Helm"
+        ],
+        "variants": [
+          {
+            "language": "YAML",
+            "runtime": "node"
+          }
+        ]
+      },
+      {
+        "id": "duplicate-webhook",
+        "title": "The payment that landed twice",
+        "duration": "35–50 min",
+        "domain": "Backend",
+        "language": "JavaScript",
+        "summary": "Trace duplicate side effects and make payment delivery idempotent without losing distinct events.",
+        "difficulty": "Intermediate",
+        "stack": [
+          "Node.js",
+          "HTTP",
+          "PostgreSQL 16",
+          "Docker"
+        ],
+        "variants": [
+          {
+            "language": "JavaScript",
+            "runtime": "node"
+          }
+        ]
+      },
+      {
+        "id": "go-concurrency-race",
+        "title": "Concurrency without lost results",
+        "duration": "45–75 min",
+        "domain": "Backend",
+        "language": "Go",
+        "summary": "Build a bounded batch processor that preserves input order and shuts down every worker.",
+        "difficulty": "Advanced",
+        "stack": [
+          "Go 1.25",
+          "Go race detector"
+        ],
+        "variants": [
+          {
+            "language": "Go",
+            "runtime": "go"
+          }
+        ]
+      },
+      {
+        "id": "go-functions-errors",
+        "title": "Functions that explain failure",
+        "duration": "25–40 min",
+        "domain": "Backend",
+        "language": "Go",
+        "summary": "Build a shipping quote function that returns accurate prices and useful errors.",
+        "difficulty": "Guided",
+        "stack": [
+          "Go 1.25"
+        ],
+        "variants": [
+          {
+            "language": "Go",
+            "runtime": "go"
+          }
+        ]
+      },
+      {
+        "id": "go-http-endpoint",
+        "title": "Serve a real HTTP contract",
+        "duration": "45–75 min",
+        "domain": "Backend",
+        "language": "Go",
+        "summary": "Turn a small notes service into a predictable HTTP API with safe shared state.",
+        "difficulty": "Intermediate",
+        "stack": [
+          "Go 1.25",
+          "HTTP",
+          "JSON"
+        ],
+        "variants": [
+          {
+            "language": "Go",
+            "runtime": "go"
+          }
+        ]
+      },
+      {
+        "id": "go-operations-helm",
+        "title": "Operate and package a Go service",
+        "duration": "45–75 min",
+        "domain": "DevOps",
+        "language": "Go",
+        "summary": "Make a configurable Go service drain in-flight traffic and package matching Kubernetes configuration in Helm.",
+        "difficulty": "Advanced",
+        "stack": [
+          "Go 1.25",
+          "HTTP",
+          "Helm",
+          "Kubernetes manifests"
+        ],
+        "variants": [
+          {
+            "language": "Go",
+            "runtime": "go"
+          }
+        ]
+      },
+      {
+        "id": "go-postgres-transactions",
+        "title": "Move money atomically",
+        "duration": "45–75 min",
+        "domain": "Database",
+        "language": "Go",
+        "summary": "Implement account transfers that cannot lose money when the second database update fails.",
+        "difficulty": "Intermediate",
+        "stack": [
+          "Go 1.25",
+          "PostgreSQL 16",
+          "pgx/v5 v5.7.5"
+        ],
+        "variants": [
+          {
+            "language": "Go",
+            "runtime": "go"
+          }
+        ]
+      },
+      {
+        "id": "go-testing-edges",
+        "title": "Tests beyond the happy path",
+        "duration": "25–40 min",
+        "domain": "Backend",
+        "language": "Go",
+        "summary": "Summarize sensor readings and learn why positive examples miss negative, empty, and invalid inputs.",
+        "difficulty": "Guided",
+        "stack": [
+          "Go 1.25"
+        ],
+        "variants": [
+          {
+            "language": "Go",
+            "runtime": "go"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes-service-routing",
+        "title": "Pods ready, Service unreachable",
+        "duration": "25–40 min",
+        "domain": "DevOps",
+        "language": "YAML",
+        "summary": "Use real kubectl and Helm commands against your own disposable Kubernetes cluster, then prove in-cluster Service traffic works.",
+        "difficulty": "Guided",
+        "stack": [
+          "Kubernetes 1.34",
+          "kind",
+          "kubectl",
+          "Helm 3",
+          "Node.js 22"
+        ],
+        "variants": [
+          {
+            "language": "YAML",
+            "runtime": "kubernetes"
+          }
+        ]
+      },
+      {
+        "id": "normalize-intervals",
+        "title": "Merge overlapping bookings",
+        "duration": "20–30 min",
+        "domain": "Backend",
+        "language": "JavaScript",
+        "summary": "Normalize a batch of bookings into sorted, non-overlapping time ranges without joining bookings that only touch.",
+        "difficulty": "Guided",
+        "stack": [
+          "HTTP",
+          "JSON"
+        ],
+        "variants": [
+          {
+            "language": "JavaScript",
+            "runtime": "node"
+          },
+          {
+            "language": "Go",
+            "runtime": "go"
+          },
+          {
+            "language": "Python",
+            "runtime": "python"
+          }
+        ]
+      },
+      {
+        "id": "slow-order-query",
+        "title": "Twenty orders, a table of work",
+        "duration": "40–60 min",
+        "domain": "Database",
+        "language": "JavaScript",
+        "summary": "Use actual PostgreSQL plans to reduce data access while preserving exact results and ordering.",
+        "difficulty": "Intermediate",
+        "stack": [
+          "Node.js",
+          "PostgreSQL 16",
+          "SQL",
+          "EXPLAIN ANALYZE",
+          "Docker"
+        ],
+        "variants": [
+          {
+            "language": "JavaScript",
+            "runtime": "node"
+          }
+        ]
+      },
+      {
+        "id": "stale-price-cache",
+        "title": "A price that will not change",
+        "duration": "25–40 min",
+        "domain": "Caching",
+        "language": "JavaScript",
+        "summary": "Follow a cache-aside read and repair freshness after an authoritative price mutation.",
+        "difficulty": "Guided",
+        "stack": [
+          "Node.js",
+          "HTTP",
+          "PostgreSQL 16",
+          "Redis 7",
+          "Docker"
+        ],
+        "variants": [
+          {
+            "language": "JavaScript",
+            "runtime": "node"
+          }
+        ]
+      },
+      {
+        "id": "stale-search-results",
+        "title": "Search results from the past",
+        "duration": "30–45 min",
+        "domain": "Frontend",
+        "language": "JavaScript",
+        "summary": "Debug a real delayed HTTP search and make current user intent own asynchronous view state.",
+        "difficulty": "Intermediate",
+        "stack": [
+          "JavaScript modules",
+          "Browser DOM",
+          "Node.js",
+          "HTTP",
+          "Docker"
+        ],
+        "variants": [
+          {
+            "language": "JavaScript",
+            "runtime": "node"
+          }
+        ]
+      }
+    ],
+    "incidents": [
+      {
+        "id": "checkout-timeout",
+        "title": "Checkout is timing out after tonight's release",
+        "duration": "45–60 min",
+        "alert": "Customers are seeing checkout time out after tonight's release.",
+        "impact": "Shoppers can't tell whether their order went through. Some are submitting again.",
+        "severity": "SEV-2"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "id": "broken-readiness",
+      "title": "Alive, but not ready",
+      "scenario": "The Dispatch process runs and logs a listener, but port 3000, service traffic and the readiness probe are unreachable.",
+      "brief": "A deployment stays unhealthy despite a running process. Keep the public service contract at port 3000 and preserve both health probes. Compare explicit application configuration, the process log, environment defaults, the Helm container port and Service targetPort. The terminal remains usable while the application is unhealthy, and saving configuration automatically restarts the entrypoint. The included Helm chart mounts the same source and configuration for an optional local-cluster exercise; Docker checks do not require a Kubernetes cluster.",
+      "objectives": [
+        "Distinguish a running process from a reachable service.",
+        "Trace actual listening ports versus declared container and Service ports.",
+        "Retain separate liveness and dependency-aware readiness endpoints.",
+        "Understand ConfigMaps, probe routing and Helm-triggered rollouts."
+      ],
+      "reproduction": [
+        "Use the terminal and logs even though the preview reports the app unhealthy.",
+        "Run curl --max-time 2 -i http://localhost:3000/livez.",
+        "Compare chart/files/config.json with chart/values.yaml and the listening log.",
+        "Use the README node command to query the explicitly configured listener.",
+        "Save the fix, let the supervisor restart, then request /livez, /readyz and / on port 3000."
+      ]
+    },
+    {
+      "id": "checkout-timeout",
+      "title": "Checkout is timing out after tonight's release",
+      "scenario": "The evening checkout release went out before a routine traffic burst. Some shoppers now wait for confirmation and see a timeout instead.",
+      "brief": "Customers report that checkout times out and leaves them unsure whether an order was placed. Tonight's release was the last change before the first reports. Run `node replay.mjs` in the terminal to recreate the burst. Restore reliable confirmations under that same workload without creating duplicate orders or changing what customers are charged.",
+      "objectives": [
+        "Reproduce the reported behavior and use request IDs to collect evidence.",
+        "Restore checkout confirmations under the same workload while preserving order and price correctness.",
+        "Replay after the change and note the evidence for your diagnosis and recovery."
+      ],
+      "reproduction": [
+        "Run `node replay.mjs` in the terminal.",
+        "Record the run ID, checkout outcomes and p95. Match that run ID to requests in Logs.",
+        "Run the same replay after your change and compare the results."
+      ]
+    },
+    {
+      "id": "duplicate-webhook",
+      "title": "The payment that landed twice",
+      "scenario": "A payment provider retries an acknowledged webhook. The order balance increases again, and retries can arrive concurrently.",
+      "brief": "You own the payment receiver after support reports inflated order balances. Reproduce a replay, inspect the persisted order and receipt state, and repair the handler. A stable eventId identifies one logical payment; transport can redeliver it any number of times. Acknowledged deliveries must survive process restarts. Preserve the HTTP contract, reject invalid input, and ensure a failed delivery can be retried after its missing order is created.",
+      "objectives": [
+        "Reproduce sequential and concurrent duplicate webhook delivery.",
+        "Separate transport delivery from a durable payment effect.",
+        "Keep idempotency decisions and order updates atomic.",
+        "Preserve distinct concurrent payments and failed-delivery retryability."
+      ],
+      "reproduction": [
+        "Read README.md and confirm GET /health is healthy.",
+        "POST /orders with {\"id\":\"order-1\"}.",
+        "POST /webhooks/payment twice with {\"eventId\":\"evt-1\",\"orderId\":\"order-1\",\"amountCents\":725}.",
+        "GET /orders/order-1 and compare totalCents with one logical payment.",
+        "Inspect handler.mjs and the PostgreSQL receipt table, then repeat with concurrent deliveries."
+      ]
+    },
+    {
+      "id": "go-concurrency-race",
+      "title": "Concurrency without lost results",
+      "scenario": "Build a bounded batch processor that preserves input order and shuts down every worker.",
+      "brief": "Build a bounded batch processor that preserves input order and shuts down every worker. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+      "objectives": [
+        "Practice goroutines and WaitGroup.",
+        "Practice bounded worker pools.",
+        "Practice context cancellation and the race detector."
+      ],
+      "reproduction": [
+        "Read README.md and inspect the exported API.",
+        "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+        "Fix behavior and add your own regression tests, then run Check."
+      ]
+    },
+    {
+      "id": "go-functions-errors",
+      "title": "Functions that explain failure",
+      "scenario": "Build a shipping quote function that returns accurate prices and useful errors.",
+      "brief": "Build a shipping quote function that returns accurate prices and useful errors. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+      "objectives": [
+        "Practice functions and multiple return values.",
+        "Practice integer arithmetic.",
+        "Practice sentinel errors and errors.Is."
+      ],
+      "reproduction": [
+        "Read README.md and inspect the exported API.",
+        "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+        "Fix behavior and add your own regression tests, then run Check."
+      ]
+    },
+    {
+      "id": "go-http-endpoint",
+      "title": "Serve a real HTTP contract",
+      "scenario": "Turn a small notes service into a predictable HTTP API with safe shared state.",
+      "brief": "Turn a small notes service into a predictable HTTP API with safe shared state. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+      "objectives": [
+        "Practice net/http handlers and routing.",
+        "Practice JSON decoding and validation.",
+        "Practice status codes and shared state."
+      ],
+      "reproduction": [
+        "Read README.md and inspect the exported API.",
+        "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+        "Fix behavior and add your own regression tests, then run Check."
+      ]
+    },
+    {
+      "id": "go-operations-helm",
+      "title": "Operate and package a Go service",
+      "scenario": "Make a configurable Go service drain in-flight traffic and package matching Kubernetes configuration in Helm.",
+      "brief": "Make a configurable Go service drain in-flight traffic and package matching Kubernetes configuration in Helm. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+      "objectives": [
+        "Practice environment configuration validation.",
+        "Practice signal-driven graceful HTTP shutdown.",
+        "Practice Helm values and chart packaging."
+      ],
+      "reproduction": [
+        "Read README.md and inspect the exported API.",
+        "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+        "Fix behavior and add your own regression tests, then run Check."
+      ]
+    },
+    {
+      "id": "go-postgres-transactions",
+      "title": "Move money atomically",
+      "scenario": "Implement account transfers that cannot lose money when the second database update fails.",
+      "brief": "Implement account transfers that cannot lose money when the second database update fails. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+      "objectives": [
+        "Practice pgx and context propagation.",
+        "Practice SQL transactions and rollback.",
+        "Practice real PostgreSQL integration tests."
+      ],
+      "reproduction": [
+        "Read README.md and inspect the exported API.",
+        "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+        "Fix behavior and add your own regression tests, then run Check."
+      ]
+    },
+    {
+      "id": "go-testing-edges",
+      "title": "Tests beyond the happy path",
+      "scenario": "Summarize sensor readings and learn why positive examples miss negative, empty, and invalid inputs.",
+      "brief": "Summarize sensor readings and learn why positive examples miss negative, empty, and invalid inputs. Read README.md for the API contract, Go concepts, and hands-on tasks. The starter compiles but intentionally violates behavior; private checks exercise the public contract, not your test-file text.",
+      "objectives": [
+        "Practice table-driven tests and subtests.",
+        "Practice slices and non-mutation.",
+        "Practice floating-point edge cases."
+      ],
+      "reproduction": [
+        "Read README.md and inspect the exported API.",
+        "Run GOTOOLCHAIN=local GOFLAGS=-mod=mod go test ./... in the terminal.",
+        "Fix behavior and add your own regression tests, then run Check."
+      ]
+    },
+    {
+      "id": "kubernetes-service-routing",
+      "title": "Pods ready, Service unreachable",
+      "scenario": "The practice deployment is running and Ready, but requests through its Service time out. Diagnose the actual cluster and repair the saved Helm values.",
+      "brief": "This terminal-only lab provisions a real, disposable kind cluster. The practice namespace contains a Helm release named practice, a small HTTP Deployment, and a ClusterIP Service. The pods are healthy; the Service cannot reach their listening port. Read README.txt for diagnostic commands. Editing a file does NOT automatically apply it to Kubernetes: save chart/values.yaml and run helm upgrade --install practice ./chart -n practice. Check inspects the LIVE cluster; Submit recreates your saved chart in an independent cluster. Keep Service port 8080, /readyz, and /livez. Do not change or print credentials. Stop deletes the cluster and its live resources, but keeps your source files. Resume creates a fresh cluster from those files, so kubectl-only changes disappear. Reset also discards your edits. This is trusted personal Docker practice, not a hostile multi-user sandbox; kind nodes are privileged and use Docker Desktop memory.",
+      "objectives": [
+        "Inspect pods, a Deployment, a Service, and its EndpointSlices in a real cluster.",
+        "Distinguish the client-facing Service port from the pod's listening targetPort.",
+        "Prove a direct pod request succeeds while the same request through the Service fails.",
+        "Save the repair in Helm values, apply it, and verify real in-cluster HTTP traffic.",
+        "Understand that live checks and immutable saved-chart submissions test different state."
+      ],
+      "reproduction": [
+        "Read README.txt in the editor. The web preview is intentionally absent; use the terminal.",
+        "Run kubectl config current-context and kubectl get pods,deploy,svc -n practice.",
+        "Run kubectl get endpointslices -n practice -l kubernetes.io/service-name=practice -o yaml and inspect chart/values.yaml.",
+        "Run the README's in-cluster probe command; compare the Service request with a direct pod request.",
+        "Save the corrected values and run helm upgrade --install practice ./chart -n practice, then Check and Submit."
+      ]
+    },
+    {
+      "id": "normalize-intervals",
+      "title": "Merge overlapping bookings",
+      "scenario": "A room-booking API returns reservations in the order it receives them, so the availability screen shows overlapping blocks instead of one block of busy time.",
+      "brief": "Repair POST /bookings/normalize so it returns sorted busy intervals instead of echoing the submitted bookings. Each pair uses minutes from 0 to 1440 and includes the start but not the end. Bookings that overlap must be merged; bookings that only touch must stay separate unless another booking overlaps both. Preserve the supplied input validation and keep each request independent. README.md documents the complete contract and the file to repair in your chosen language.",
+      "objectives": [
+        "Turn a batch of possibly overlapping bookings into sorted busy intervals.",
+        "Distinguish overlap from touching boundaries and handle contained bookings.",
+        "Verify the endpoint's JSON output and status with repeatable HTTP requests."
+      ],
+      "reproduction": [
+        "Read README.md and confirm GET /health is healthy on port 3000.",
+        "POST the example bookings from README.md to /bookings/normalize.",
+        "Compare the starter's echoed list with the expected sorted busy intervals.",
+        "Repair the normalization function, repeat the request, and run Check."
+      ]
+    },
+    {
+      "id": "slow-order-query",
+      "title": "Twenty orders, a table of work",
+      "scenario": "Customer order history returns only twenty rows but scans and sorts work from a 120000-row table.",
+      "brief": "Find why a correct-looking order endpoint does unnecessary database work. The lab seeds 120000 orders across 1000 customers. Keep that dataset intact and preserve the exported parameterized buildOrderQuery function used by the endpoint. Capture an EXPLAIN ANALYZE plan before and after your fix, including buffer work. Persistent schema improvements must initialize automatically on fresh services. Grading measures SQL correctness and actual pages touched rather than hardware-sensitive elapsed time.",
+      "objectives": [
+        "Read scan, filter, sort and limit nodes in an actual query plan.",
+        "Compare SQL predicate types with available access paths.",
+        "Align database access with the requested filter and newest-first order.",
+        "Verify exact rows for multiple customers using bounded buffer work."
+      ],
+      "reproduction": [
+        "GET /orders?customerId=42&limit=20&explain=1.",
+        "Run node explain.mjs 42 in the terminal.",
+        "Inspect orders.mjs, schema.mjs and existing indexes.",
+        "Compare the twenty returned rows with rows filtered and shared buffers touched.",
+        "After editing, capture another plan and check a different customer."
+      ]
+    },
+    {
+      "id": "stale-price-cache",
+      "title": "A price that will not change",
+      "scenario": "An editor receives the updated product price, but shoppers continue seeing the old value until the Redis TTL expires.",
+      "brief": "The catalog uses PostgreSQL as its source of truth and Redis for repeat reads. Prime a product cache, update its price, and inspect the next response. After PATCH succeeds, the next GET must reflect the new price immediately; waiting for expiry or disabling caching is not an acceptable fix. Keep one SKU independent from another, preserve validation and missing-product behavior, and consider overlapping reads and writes in the single application process.",
+      "objectives": [
+        "Trace one product across HTTP, PostgreSQL and Redis.",
+        "Distinguish a successful database write from a fresh cached representation.",
+        "Maintain useful cache hits after mutations.",
+        "Preserve SKU isolation and invalid-input behavior."
+      ],
+      "reproduction": [
+        "GET /products/sku-one twice and inspect X-Cache.",
+        "PATCH /products/sku-one with {\"priceCents\":2150}.",
+        "GET /products/sku-one again and compare the response with the PATCH result.",
+        "Use the README node commands to compare the database row and Redis entry."
+      ]
+    },
+    {
+      "id": "stale-search-results",
+      "title": "Search results from the past",
+      "scenario": "A slow search response arrives after a newer query and overwrites the results the user just requested.",
+      "brief": "Open the live Fieldnotes handbook preview and use Reproduce race. A single-character request takes 650 ms, while a more specific query takes 80 ms. Both execute real HTTP searches over the local document corpus. Fix search.mjs so only the latest user intent can publish results, loading or error state. Empty input must clear immediately and disposal must prevent further publication. Keep the browser controller export and API contract; do not mask the race with arbitrary delays.",
+      "objectives": [
+        "Observe start order and completion order in the real browser preview.",
+        "Separate request completion from authority to update the view.",
+        "Handle obsolete failures, cleared input and disposal.",
+        "Use deterministic deferred promises to reason about asynchronous behavior."
+      ],
+      "reproduction": [
+        "Open the browser preview for the running attempt.",
+        "Select Reproduce race, which types n followed by node.",
+        "Compare the input, Results query and Request activity after the slower response completes.",
+        "Inspect app.mjs and the exported createSearchController in search.mjs.",
+        "Repeat by clearing the input while a request remains pending."
+      ]
+    }
+  ]
+}

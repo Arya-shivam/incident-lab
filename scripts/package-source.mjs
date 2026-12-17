@@ -4,11 +4,14 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const archive = join(root, 'site', 'downloads', 'incident-lab.tar');
+const desktop = process.argv.includes('--desktop');
+const archive = desktop
+  ? join(root, 'apps/desktop/assets/workbench.tar.gz')
+  : join(root, 'site', 'downloads', 'incident-lab.tar');
 const paths = [
-  '.dockerignore', '.env.example', 'LICENSE', 'README.md', 'Dockerfile', 'compose.yaml',
+  '.dockerignore', '.env.example', 'LICENSE', 'README.md', 'Dockerfile', 'compose.yaml', 'compose.desktop.yaml',
   'package.json', 'package-lock.json', 'scripts/lab.mjs',
-  'apps/api/package.json', 'apps/api/tsconfig.json',
+  'apps/desktop/package.json', 'apps/api/package.json', 'apps/api/tsconfig.json',
   'apps/web/package.json', 'apps/web/tsconfig.json', 'apps/web/index.html', 'apps/web/vite.config.ts',
   'packages/shared/package.json',
 ];
@@ -28,7 +31,7 @@ for (const folder of ['apps/api/src', 'apps/web/src', 'packages/shared/src', 'la
 
 mkdirSync(dirname(archive), { recursive: true });
 const directory = basename(root);
-execFileSync('tar', ['-cf', archive, '-T', '-'], {
-  cwd: dirname(root), input: paths.sort().map(path => `${directory}/${path}\n`).join(''), stdio: ['pipe', 'inherit', 'inherit'],
+execFileSync('tar', [desktop ? '-czf' : '-cf', archive, '-T', '-'], {
+  cwd: desktop ? root : dirname(root), input: paths.sort().map(path => (desktop ? '' : directory + '/') + path + '\n').join(''), stdio: ['pipe', 'inherit', 'inherit'],
 });
-console.log('Wrote site/downloads/incident-lab.tar');
+console.log('Wrote ' + archive);

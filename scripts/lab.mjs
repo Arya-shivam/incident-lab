@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const appUrl = 'http://127.0.0.1:4310';
-const composeArgs = ['compose', '--file', 'compose.yaml', '--profile', 'app'];
+const composeArgs = ['compose', '--file', 'compose.yaml'];
 const logs = 'docker compose --profile app logs --tail 100 app postgres redis';
 const createAccount = ['node', 'apps/api/dist/create-account.js'];
 const runtimes = [
@@ -16,6 +16,7 @@ const runtimes = [
 const usage = `Usage:
   node scripts/lab.mjs                 Build and start Incident Lab
   node scripts/lab.mjs --all-runtimes  Also build missing Go, Python and Kubernetes runtime images
+  node scripts/lab.mjs --desktop       Full runtimes with internal-only database and Redis ports
   node scripts/lab.mjs stop            Stop the Compose services without removing data
   node scripts/lab.mjs --help          Show this help
 
@@ -91,13 +92,15 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (args.length > 1 || (option !== undefined && option !== 'stop' && option !== '--all-runtimes')) {
+  if (args.length > 1 || (option !== undefined && !['stop', '--all-runtimes', '--desktop'].includes(option))) {
     throw new Error('Invalid arguments. Run node scripts/lab.mjs --help for usage.');
   }
   if (Number(process.versions.node.split('.')[0]) < 22) {
     throw new Error(`Node.js 22 or newer is required (found ${process.version}).`);
   }
 
+  if (option === '--desktop') composeArgs.push('--file', 'compose.desktop.yaml');
+  composeArgs.push('--profile', 'app');
   const run = localDocker();
   const os = run(['info', '--format', '{{.OSType}}'],
     'Could not reach Docker. Start Docker Desktop or Docker Engine and check permission to use its local socket.', true);
@@ -110,7 +113,8 @@ async function main() {
     return;
   }
 
-  for (const [image, file] of option === '--all-runtimes' ? runtimes : runtimes.slice(0, 1)) {
+
+  for (const [image, file] of option ? runtimes : runtimes.slice(0, 1)) {
     if (run(['image', 'ls', '--quiet', image], `Could not check for ${image}.`, true)) continue;
     console.log(`Building ${image}…`);
     run(['build', '--tag', image, ...(file ? ['--file', file] : []), 'runtime'],
