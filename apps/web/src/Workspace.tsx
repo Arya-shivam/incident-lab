@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, ExternalLink, MoreHorizontal, Play, RefreshCw,
 import type { Attempt, CheckResult, ClusterInfo, FileEntry, Lab, Session, WorkspaceFile } from '@incident-lab/shared';
 import { api, errorMessage } from './api';
 import { Empty, ErrorNotice } from './ui';
+import { NextStep } from './Guidance';
 import { useSaves } from './useSaves';
 import Assistant from './Assistant';
 import CodeEditor from './CodeEditor';
@@ -206,6 +207,7 @@ export default function Workspace({ initialAttempt, lab, session, leave, initial
         </details>
       </div>
     </div>
+    <NextStep results={results} running={running} />
     {(actionError || saves.error || attemptError || attempt.error) && <div className="workspace-errors">{actionError && <ErrorNotice>{actionError}</ErrorNotice>}{saves.error && <ErrorNotice retry={() => void runAction('Save')}>{saves.error}</ErrorNotice>}{attemptError && <ErrorNotice>{attemptError}</ErrorNotice>}{attempt.error && <ErrorNotice>{attempt.error}</ErrorNotice>}</div>}
     {changing && <div className="runtime-notice" role="status">{attempt.status === 'provisioning' ? kubernetes ? 'Provisioning the workspace and disposable Kubernetes cluster from the saved chart. This can take several minutes. The terminal becomes available when provisioning finishes.' : terminalOnly ? 'Starting the terminal-only workspace. Files and shell become available when it is ready; this lesson has no browser preview.' : 'Starting the service workspace. Files and terminal become available when it is ready; a preview is shown only when the API provides a URL.' : kubernetes ? 'Destroying the live cluster. Saved chart files, notes, and submissions are retained.' : 'Stopping the workspace. Your saved work and submissions are preserved.'}</div>}
     <nav className="region-tabs" aria-label="Workspace region">{(Object.keys(regions) as Region[]).map(value =>

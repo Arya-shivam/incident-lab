@@ -4,6 +4,7 @@ import { languages, type Attempt, type CatalogCard, type CheckResult, type Domai
 import { api, errorMessage } from './api';
 import { domains, practiceHash, practiceHome, type Browse, type DomainBrowse } from './practiceRouting';
 import { Empty, ErrorNotice, time } from './ui';
+import { StartHere } from './Guidance';
 
 const attemptStatus: Record<Attempt['status'], string> = {
   provisioning: 'Preparing', running: 'Running', stopping: 'Stopping', stopped: 'Stopped', failed: 'Environment failed',
@@ -216,6 +217,7 @@ export default function Catalog({ browse, remembered, change, labs, attempts, ac
       <a href={practiceHash(incident ? browse : remembered)} aria-current={incident ? 'page' : undefined} onClick={follow}>3 AM Incidents</a>
     </nav>
     <ActiveWorkspace {...{ active, labs, follow, openHash }} />
+    {!incident && !active && labs && attempts?.length === 0 && <StartHere labs={labs} busy={!!busy} start={lab => start({ lab, language: lab.language })} />}
     <div className="practice-toolbar">
       <label className="practice-search"><Search size={16} aria-hidden="true" /><span className="sr-only">Search {incident ? 'incidents' : 'domain labs'}</span>
         <input type="search" value={browse.query} placeholder={incident ? 'Search incidents' : 'Search domain labs'}

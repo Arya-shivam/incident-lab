@@ -50,3 +50,14 @@ code{font-size:max(11px,.94em)}
 .terminal-mode{font-size:11px;color:var(--muted)}
 @media(max-width:640px){.track-filters{margin-top:20px;gap:24px;order:initial}.track-filters button{font-size:13px}.catalog-toolbar .search-field{width:100%}.language-filter{font-size:12px}.language-filter select{min-height:40px}.catalog-toolbar>.domain-filters{width:auto;flex:1;order:initial;gap:16px}.lab-start{grid-column:2;align-self:end}.lab-start button{min-height:42px}.lab-start small{max-width:130px}.lesson-progress{gap:12px;flex-wrap:wrap}.lesson-progress .text-button{padding:0;min-height:36px}.lesson-resources{font-size:12px}.terminal-mode{width:100%}.terminal-status{flex-wrap:wrap}}
 @media(max-width:640px){.lab-meta{flex-wrap:wrap;gap:4px 10px;min-width:0}.lab-meta>span:last-child:not(:nth-child(2)){width:100%}}
+/* Beginner guidance: first-run card and the workspace "next step" strip. */
+.start-here{position:relative;margin:0 0 22px;padding:24px 26px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(135deg,#2a1b14,var(--surface) 60%)}
+.start-here h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}.start-here p{max-width:62ch}.start-here-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#ff7a2e;margin:0 0 8px}
+.start-here ol{margin:14px 0 18px;padding-left:20px;display:grid;gap:6px;color:#d6d0cc}.start-here-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.start-here-close{position:absolute;top:12px;right:12px}
+.next-step{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:9px 20px;border-bottom:1px solid var(--border);background:var(--surface);flex:none;font-size:12px}
+.next-step ol{display:flex;gap:14px;margin:0;padding:0;list-style:none;color:var(--muted)}.next-step li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.next-step li span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--control);font-size:10px}
+.next-step li.now{color:var(--text)}.next-step li.now span{background:#ff7a2e;border-color:#ff7a2e;color:#1a0e08;font-weight:700}.next-step li.done span{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+.next-step p{margin:0;flex:1;min-width:220px;color:#d6d0cc}.next-step .text-button{margin-left:auto;font-size:11px}
+@media(max-width:640px){.next-step ol{overflow-x:auto;width:100%}.start-here{padding:20px 18px}}
+@media(prefers-reduced-motion:no-preference){.start-here{animation:rise .5s cubic-bezier(.16,1,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
