@@ -223,6 +223,14 @@ export default function DesktopApp() {
   const search = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('ide-mode', isIdeMode);
+    if (isIdeMode) window.scrollTo(0, 0);
+    return () => {
+      document.documentElement.classList.remove('ide-mode');
+    };
+  }, [isIdeMode]);
+
+  useEffect(() => {
     const focusSearch = (event: KeyboardEvent) => {
       if (!event.ctrlKey || event.key.toLowerCase() !== 'k' || !search.current) return;
       event.preventDefault();

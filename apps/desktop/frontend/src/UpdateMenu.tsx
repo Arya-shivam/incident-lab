@@ -53,31 +53,38 @@ export default function UpdateMenu({onOpenSettings}: {onOpenSettings?: () => voi
     }
   }
 
+  const isLocalDev = status?.current === '0';
+  const showDot = Boolean(status?.available && !isLocalDev);
+
   return (
-    <Popover position="bottom-end" width={280} shadow="md" trapFocus>
+    <Popover position="bottom-end" width={290} shadow="md" trapFocus>
       <Popover.Target>
         <ActionIcon
           className="update-control"
           variant="subtle"
           color="gray"
-          aria-label={status?.available ? 'Updates available' : 'Updates'}
+          aria-label={showDot ? 'Updates available' : 'Updates'}
           title="Updates"
         >
           <ArrowDownToLine size={17} />
-          {status?.available && <span className="update-dot" aria-hidden="true" />}
+          {showDot && <span className="update-dot" aria-hidden="true" />}
         </ActionIcon>
       </Popover.Target>
       <Popover.Dropdown className="update-panel">
         <strong>Desktop updates</strong>
         <p role="status">
-          {installing ? 'Downloading and verifying update…' : status?.available
-            ? 'Build ' + status.version + ' is ready to install.'
-            : status ? (status.current === '0' ? 'Local build. No published update found.' : 'Build ' + status.current + ' is current.')
-              : 'Check GitHub for a published build.'}
+          {installing ? 'Downloading and verifying update…' : isLocalDev
+            ? (status?.available
+                ? 'Local dev build (newer than or ahead of published Build ' + status.version + '). Wait for CI to publish a newer release before updating.'
+                : 'Local dev build. No published update found.')
+            : status?.available
+              ? 'Build ' + status.version + ' is ready to install.'
+              : status ? 'Build ' + status.current + ' is up to date.'
+                : 'Check GitHub for a published build.'}
         </p>
         {error && <p role="alert">{error}</p>}
         <div className="update-panel-actions">
-          {status?.available ? (
+          {status?.available && !isLocalDev ? (
             <Button size="xs" loading={installing} onClick={() => void install()}>Install and restart</Button>
           ) : (
             <Button size="xs" variant="default" loading={checking} onClick={() => void checkNow()}>Check for updates</Button>

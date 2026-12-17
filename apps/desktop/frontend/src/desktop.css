@@ -46,6 +46,11 @@
   --t-out: 200ms;
 }
 
+html {
+  overscroll-behavior: none;
+  overflow-x: clip;
+}
+
 body {
   background: var(--cream);
   color: var(--ink);
@@ -54,6 +59,31 @@ body {
   line-height: 1.5;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  overflow-x: clip;
+  margin: 0;
+}
+
+html.ide-mode,
+html.ide-mode body {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.ide-mode .mantine-AppShell-main {
+  padding-inline-start: 56px !important;
+  height: 100vh;
+  overflow: hidden;
+}
+
+html.ide-mode header {
+  position: fixed;
+  top: 0;
+  left: 56px;
+  right: 0;
+  z-index: 20;
 }
 
 code, pre, kbd, .provider-path, .db-path {
@@ -163,6 +193,14 @@ button {
   color: var(--text-2);
   padding: 0 12px;
   border-right: 1px solid var(--hair);
+  user-select: none;
+}
+
+.sidebar-rail {
+  width: 56px !important;
+  min-width: 56px !important;
+  max-width: 56px !important;
+  padding: 0 8px;
 }
 
 .brand,
@@ -1439,10 +1477,6 @@ header .mantine-TextInput-root + .update-control {
 }
 
 /* Collapsed icon rail in full-bleed IDE mode */
-.sidebar-rail {
-  padding: 0 8px;
-}
-
 .sidebar-rail span,
 .sidebar-rail b,
 .sidebar-rail small {
@@ -1523,13 +1557,17 @@ header .mantine-TextInput-root + .update-control {
   gap: 5px;
 }
 
-/* Full-bleed HackerRank-style IDE Workspace */
+/* Full-bleed HackerRank-style IDE Workspace (anchored to viewport so dragging never shifts page) */
 .content-ide {
-  height: calc(100vh - 58px);
-  width: 100%;
+  position: fixed;
+  top: 58px;
+  left: 56px;
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .ide-loading {
@@ -1540,32 +1578,45 @@ header .mantine-TextInput-root + .update-control {
 .ide-shell {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   background: var(--cream);
   border-radius: 0;
   padding: 0;
   box-shadow: none;
+  overflow: hidden;
 }
 
 .ide-topbar {
   height: 54px;
-  padding: 0 16px;
+  padding: 0 14px;
   background: var(--card);
   border-bottom: 1px solid var(--hair);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex: none;
+  min-width: 0;
+  user-select: none;
 }
 
-.ide-topbar-left,
+.ide-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .ide-topbar-right {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
+  gap: 8px;
+  flex: 0 0 auto;
 }
 
 .ide-topbar h1 {
@@ -1612,12 +1663,15 @@ header .mantine-TextInput-root + .update-control {
 .ide-body {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+  grid-template-columns: clamp(250px, 28%, 360px) minmax(0, 1fr);
 }
 
 .ide-body.with-coach {
-  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr) 350px;
+  grid-template-columns: clamp(230px, 24%, 320px) minmax(0, 1fr) clamp(280px, 25%, 350px);
 }
 
 /* Left problem/files/notes pane */
@@ -1636,6 +1690,7 @@ header .mantine-TextInput-root + .update-control {
   background: var(--sunk);
   border-bottom: 1px solid var(--hair);
   flex: none;
+  user-select: none;
 }
 
 .ide-tabs button {
@@ -1658,6 +1713,7 @@ header .mantine-TextInput-root + .update-control {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 18px 20px 28px;
 }
 
@@ -1787,6 +1843,7 @@ header .mantine-TextInput-root + .update-control {
   align-items: center;
   justify-content: space-between;
   flex: none;
+  user-select: none;
 }
 
 .ide-file-tabs {
@@ -1852,6 +1909,7 @@ header .mantine-TextInput-root + .update-control {
   justify-content: space-between;
   border-bottom: 1px solid rgb(255 246 239 / 0.08);
   flex: none;
+  user-select: none;
 }
 
 .ide-console-toggle {
@@ -1889,6 +1947,7 @@ header .mantine-TextInput-root + .update-control {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 12px 16px;
 }
 
